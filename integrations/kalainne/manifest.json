@@ -4,13 +4,13 @@
   "role": "verified-system-maps",
   "quality_profile": "showcase",
   "evidence": {
-    "read_on": "2026-10-19",
+    "read_on": "2026-11-30",
     "registry": "https://app.notion.com/p/3fe8ee796579814381c8e482bf2120bf",
     "pages": [
       {
         "title": "Projeto Intellig Kalainne",
         "url": "https://app.notion.com/p/3208ee7965798065ab8afc50ab3f1396",
-        "edited": "2026-10-14"
+        "edited": "2026-10-19"
       },
       {
         "title": "Grok Bot — Plano Estratégico de Agentes Kalainne 2026",
@@ -21,7 +21,30 @@
         "title": "Hermes — Spec da Stack (modo spec)",
         "url": "https://app.notion.com/p/3f28ee79657981de9be4e792ed793a98",
         "edited": "2026-10-07"
+      },
+      {
+        "title": "PMO Executivo — Projetos do CEO",
+        "url": "https://app.notion.com/p/3468ee79657981908fd1e0f7cb759bc3",
+        "edited": "2026-11-30"
+      },
+      {
+        "title": "Central de Controle de Marca — Kalainne Professional",
+        "url": "https://app.notion.com/p/3748ee79657981258597c705bda3c455",
+        "edited": "2026-11-30"
+      },
+      {
+        "title": "Registro Operacional de Agentes Grok Bot v1",
+        "url": "https://app.notion.com/p/3f28ee796579819aab45d912e985c26a",
+        "edited": "2026-11-30"
+      },
+      {
+        "title": "Kalainne Professional — Hub Estratégico 2026 (canônica)",
+        "url": "https://app.notion.com/p/3398ee796579800b8d2ff8733d60cd58",
+        "edited": "2026-11-30"
       }
+    ],
+    "notes": [
+      "Atualização de 30/11/2026: 8 agentes já renomeados no app com personas v3.1; os 13 a arquivar ainda não foram arquivados. PR #29 de kalainne-professional-sites mesclado; site-kalainne congelado como legado; app de salão principal kalainne-salao-inteligente-app. Git tem precedência para marca e produto; Notion, para o PMO. Checkout de vendas pós-Nuvemshop: [A CONFIRMAR]."
     ]
   },
   "maps": [

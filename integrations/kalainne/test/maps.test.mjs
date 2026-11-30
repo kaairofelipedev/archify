@@ -35,16 +35,40 @@ test('routing workflow keeps the Kalainne proof gates', () => {
 
 test('architecture keeps Hermes out of the operational path', () => {
   const architecture = JSON.parse(read('integrations/kalainne/sources/ecossistema.architecture.json'));
-  const hermes = architecture.components.find((component) => component.id === 'hermes');
-  assert.equal(hermes.tag, 'modo spec');
+  assert.equal(architecture.components.some((component) => component.id === 'hermes'), false);
   assert.equal(architecture.connections.some((connection) => connection.from === 'hermes' || connection.to === 'hermes'), false);
+  const specNote = architecture.cards.some((card) => card.items.some((item) => /Hermes/.test(item) && /modo spec/.test(item)));
+  assert.equal(specNote, true);
+});
+
+test('30/11 maps record applied personas and open Kairo decisions', () => {
+  const architecture = JSON.parse(read('integrations/kalainne/sources/ecossistema.architecture.json'));
+  const workflow = JSON.parse(read('integrations/kalainne/sources/roteamento.workflow.json'));
+  const readme = read('integrations/kalainne/README.md');
+  const central = architecture.components.find((component) => component.id === 'central');
+  const equipe = architecture.meta.views.find((view) => view.id === 'equipe');
+  assert.equal(central.label, 'Kalainne Central');
+  assert.match(central.tag, /v3\.1/);
+  assert.doesNotMatch(central.tag, /não aplicado/);
+  assert.match(equipe.note, /v3\.1/);
+  assert.match(equipe.note, /não foram arquivados/);
+  const authored = `${JSON.stringify(architecture)}\n${JSON.stringify(workflow)}\n${readme}`;
+  assert.doesNotMatch(authored, /ainda não foram aplicados|ainda Grok Bot Primary|renomeação real no app ainda não/);
+  for (const name of ['Kalainne Central', 'Guardiã da Marca', 'Operações', 'Studio Visual', 'Marketing', 'Vendas B2B', 'Atendimento', 'Engenharia']) {
+    assert.match(readme, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  const mapText = JSON.stringify(architecture);
+  for (const fact of ['PR #29', 'congelado como legado', 'kalainne-salao-inteligente-app', '[A CONFIRMAR]', 'Git tem precedência para marca e produto', 'Notion tem precedência para o PMO']) {
+    assert.match(mapText, new RegExp(fact.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+    assert.match(readme, new RegExp(fact.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
 });
 
 test('delivered HTML contains the authored titles', () => {
   const expected = [
-    ['integrations/kalainne/artifacts/ecossistema.architecture.html', 'Ecossistema Kalainne'],
-    ['integrations/kalainne/artifacts/roteamento.workflow.html', 'Roteamento Kalainne'],
-    ['integrations/kalainne/artifacts/conhecimento.dataflow.html', 'Conhecimento Kalainne'],
+    ['integrations/kalainne/artifacts/ecossistema.architecture.html', 'Ecossistema Kalainne 30/11/2026'],
+    ['integrations/kalainne/artifacts/roteamento.workflow.html', 'Roteamento Kalainne 30/11/2026'],
+    ['integrations/kalainne/artifacts/conhecimento.dataflow.html', 'Conhecimento Kalainne 30/11/2026'],
   ];
   for (const [relativePath, title] of expected) {
     assert.match(read(relativePath), new RegExp(`<h1>${title}</h1>`));
