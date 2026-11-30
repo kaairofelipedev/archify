@@ -2,22 +2,29 @@
 
 Archify entra na Kalainne como o compilador de mapas verificados. O modelo propõe a forma do sistema; o CLI só entrega o HTML quando o JSON passa no schema e nas nove checagens `showcase`. Cursor local e Cursor Cloud usam o mesmo contrato e o mesmo arquivo.
 
-Este diretório é a integração do fork `kaairofelipedev/archify`. Ele não substitui o [Hub Estratégico](https://app.notion.com/p/3398ee796579800b8d2ff8733d60cd58), a Central de Marca nem o SOP no Drive empresa.
+Este diretório é a integração do fork `kaairofelipedev/archify`. Ele não substitui o [Hub Estratégico](https://app.notion.com/p/3398ee796579800b8d2ff8733d60cd58), a [Central de Marca](https://app.notion.com/p/3748ee79657981258597c705bda3c455), o [PMO Executivo](https://app.notion.com/p/3468ee79657981908fd1e0f7cb759bc3) nem o SOP no Drive empresa.
+
+A leitura desta versão é de 30/11/2026 (BRT). Os três JSON desta pasta já descrevem o estado de hoje. Os HTML em `artifacts/` só devem ser trocados depois de `validate` e `deliver` no PR. Nada nesta pasta autoriza merge, deploy ou publicação.
 
 ## Papel de cada memória
 
 | Camada | Dono | O que guarda |
 |---|---|---|
-| Decisão e operação | Notion | PMO, marca, CRM, FAQ Care, registro de agentes |
+| PMO | Notion | precedência para execução, cronograma e PMO Executivo |
+| Marca e produto | Git | precedência para marca e produto |
+| Operação complementar | Notion | Hub Estratégico, CRM, FAQ Care, Registro de agentes |
 | Guardrail de artes | Drive empresa | SOP do agente de IA e ARTES PORTFOLIO |
+| Pulso da operação | Canvas Central | Decisões, pendências e execuções em andamento (não é SoT) |
 | Sessão | Modelo em uso | Raciocínio da tarefa atual |
 | Forma do sistema | Archify | JSON tipado e HTML com recibo de validação |
 
 Um mapa descreve componentes, rotas e gates que foram escritos de propósito. Ele não acumula conversa, não reconcilia o Excel Master e não descobre infraestrutura ao vivo.
 
+Canvas Central: https://cursor.com/canvas/store-0ad463bf-76d7-421b-b7f7-3c4a7db8ca81/7860533c-5dc0-4c93-b4c1-bb14372e3948
+
 ## O que já está desenhado
 
-Os três mapas foram validados com `archify validate --quality showcase` (9 checagens, 0 erros, 0 avisos) e entregues com `deliver`:
+Os três mapas de 19/10/2026 foram validados com `archify validate --quality showcase` e entregues com `deliver`. A revisão de 30/11/2026 atualiza só as fontes JSON. O PR precisa rodar de novo `validate` e `deliver` antes de trocar o HTML.
 
 | Pergunta | Tipo | Fonte | Artefato |
 |---|---|---|---|
@@ -26,6 +33,75 @@ Os três mapas foram validados com `archify validate --quality showcase` (9 chec
 | Onde o fato nasce e quem pode publicá-lo? | Fluxo de dados | [`sources/conhecimento.dataflow.json`](sources/conhecimento.dataflow.json) | [`artifacts/conhecimento.dataflow.html`](artifacts/conhecimento.dataflow.html) |
 
 Abra o HTML no navegador. A interface do viewer continua em inglês; os rótulos destes mapas estão em português. O schema atual aceita `locale` `en` ou `zh-CN` e não traduz a cópia autoral.
+
+## Estado de 30/11/2026 (BRT)
+
+### Agentes Grok Bot
+
+Ficam 8. Em 30/11/2026 os nomes novos já estão no app e cada um recebeu a persona v3.1. Os 13 do mapa de arquivamento ainda não foram arquivados.
+
+| Nome no app, persona v3.1 |
+|---|
+| Kalainne Central |
+| Guardiã da Marca |
+| Operações |
+| Studio Visual |
+| Marketing |
+| Vendas B2B |
+| Atendimento |
+| Engenharia |
+
+Saem 13, pelo mapa de arquivamento em `/workspace/kalainne/reestruturacao-agentes/MAPA_ARQUIVAMENTO.md`. A lista: Kairo Executive, Kairós Grokado, dr eggbot, Kalainne Hermes Ops, Kalainne Visual Pipeline, Kalainne Project Manager, Kalainne Product Marketer, Outbound Prospecting, Overheard, Projects Manager, SEO & AEO Desk, Lingxi's Engineer Bot e Haggle Bot.
+
+Kalainne Website Ops já não tem pasta no disco; o Registro Operacional o registra como absorvido pela Engenharia. Se foi arquivado ou removido continua `[A CONFIRMAR]`.
+
+### Decisões de marca (30/11/2026, BRT)
+
+- Grafia padrão: LUXE PRIME BLOND, em dourado metálico HOTSTAMP.
+- JetBrains Mono: proibida.
+- Cores extras `#FFFFFF` e `#8A7B45`: removidas.
+- Ofertas: só bonificação, sem desconto. Exceção no B2B só com OK escrito do Kairo, caso a caso.
+- Safe zones do formato 4:5: ainda `[A CONFIRMAR]`.
+
+### Decisões do Kairo em 30/11/2026 (BRT)
+
+- O PR #29 de [kalainne-professional-sites](https://github.com/kaairofelipedev/kalainne-professional-sites) foi mesclado.
+- [site-kalainne](https://github.com/kaairofelipedev/site-kalainne) está congelado como legado.
+- O app de salão principal é [kalainne-salao-inteligente-app](https://github.com/kaairofelipedev/kalainne-salao-inteligente-app).
+- Precedência: Git para marca e produto; Notion para o PMO.
+- Vendas depois da Nuvemshop usam outro checkout. Qual: `[A CONFIRMAR]`.
+
+### Repositórios e o papel de cada um
+
+Fonte: auditoria de 30/11/2026 em `/workspace/kalainne/auditoria-repos/RELATORIO.md` (49 privados de `kaairofelipedev`, só leitura).
+
+| Papel | Repositório |
+|---|---|
+| Site oficial (desde 29/10/2026; saiu da Nuvemshop; PR #29 mesclado) | [kalainne-professional-sites](https://github.com/kaairofelipedev/kalainne-professional-sites) |
+| App de salão principal (entrega em PR) | [kalainne-salao-inteligente-app](https://github.com/kaairofelipedev/kalainne-salao-inteligente-app) |
+| Marca e produto no Git | [central-kalainne-hub](https://github.com/kaairofelipedev/central-kalainne-hub) |
+| Congelado como legado | [site-kalainne](https://github.com/kaairofelipedev/site-kalainne) |
+| Mapas verificados (este fork) | [archify](https://github.com/kaairofelipedev/archify) |
+| Frente Cursor e artes (complementar, não decide marca) | [cursor-central-kalainne](https://github.com/kaairofelipedev/cursor-central-kalainne) |
+| Imagem e vídeo (gflow, Veo) | [kalainne-estudio-visual](https://github.com/kaairofelipedev/kalainne-estudio-visual) |
+| Outros apps de salão (não são o ativo desta frente) | `kalainne-salon-pro`, `salao-inteligente-manus`, `kalainne-salao-inteligente-antigravity`, `kalainne-beauty-guide` |
+| Site alternativo (não substitui o oficial) | `kalainne-site-CHATGPT` |
+
+O inventário completo dos 49 está no relatório da auditoria. Este mapa não desenha os 49 como nós.
+
+### Conectores do Grok Bot em 30/11/2026
+
+Em uso no Grok Bot: Notion, Google Drive, Docs, Sheets, Slides e Calendar, Slack, GitHub, Vercel, Supabase, Figma, Linear, Runway, Google Flow e X.
+
+O inventário de 06/10/2026 registrava Canva, Vercel, Supabase e o plugin de GitHub como `needsAuth`. Esse fato ficou histórico. Canva IA continua proibida; Canva só entra para texto e layout manual, sem gasto de crédito sem OK.
+
+### Notion
+
+- [PMO Executivo](https://app.notion.com/p/3468ee79657981908fd1e0f7cb759bc3)
+- [Hub Estratégico 2026](https://app.notion.com/p/3398ee796579800b8d2ff8733d60cd58)
+- [Central de Controle de Marca](https://app.notion.com/p/3748ee79657981258597c705bda3c455)
+- [Registro Operacional de Agentes](https://app.notion.com/p/3f28ee796579819aab45d912e985c26a)
+- [Esta página de registro do Archify](https://app.notion.com/p/3fe8ee796579814381c8e482bf2120bf)
 
 ## Desktop, outros projetos e nuvem
 
@@ -96,17 +172,15 @@ Neste checkout, o agente lê `archify/SKILL.md` e [`AGENTS.md`](AGENTS.md) junto
 | Origem de um fato, quem transforma e quem consome | `dataflow` |
 | Estado de um fluxo que ainda não está em produção (spec, piloto, ativo) | `lifecycle` |
 
-Antes de desenhar deploy, região ou dono de infraestrutura, os fatos precisam estar escritos. O perfil `deployment-ownership` recusa diagrama incompleto. Canva, Vercel, Supabase e o plugin de GitHub constavam como `needsAuth` no inventário de 06/10/2026; eles não aparecem como caminho ativo.
+Antes de desenhar deploy, região ou dono de infraestrutura, os fatos precisam estar escritos. O perfil `deployment-ownership` recusa diagrama incompleto.
 
 ## Regras que os mapas já fixam
 
-- O Grok Bot Primary tria e encaminha. O agente dono executa um job.
-- Saída que toca marca passa pelo Brand Guardian.
-- Publicar, gastar ou enviar mensagem externa continua com aprovação humana. A saída padrão é rascunho ou handoff.
+- O Kalainne Central tria e encaminha. O agente dono, entre os 8 já renomeados com persona v3.1, executa um job.
+- Saída que toca marca passa pela Guardiã da Marca. Fluxo: autor, Guardiã, Kairo, só então publicar.
+- Publicar, gastar, mesclar, fazer deploy, mudar DNS ou enviar mensagem externa continua com aprovação humana. A saída padrão é rascunho com o selo EXEMPLO, ou handoff.
 - Hermes (n8n + WhatsApp) permanece em modo spec, sem aresta operacional. A spec está na [página Hermes](https://app.notion.com/p/3f28ee79657981de9be4e792ed793a98), atualizada em 07/10/2026.
-- O HTML verificado volta ao Notion como link. O Notion segue sendo a fonte.
-
-Agentes que o plano de 06/10/2026 nomeia e que estes mapas deixam nas fichas, para não estourar o caminho principal: Kairós Grokado, dr eggbot, Ops, Visual Pipeline, Growth, Comercial, Care e Kairo Executive. Kairós e dr eggbot já existiam como teammates. Os demais estavam especificados para criação, não confirmados um a um como bots ativos.
+- O HTML verificado volta ao Notion como link do artefato. Git tem precedência para marca e produto; Notion tem precedência para o PMO.
 
 ## Manter o fork alinhado ao upstream
 
@@ -131,9 +205,9 @@ Só depois de verde: abrir PR do branch `sync/...` para `main` do fork (ou merge
 
 Cada fatia abaixo cabe neste repositório e usa o CLI que já existe.
 
-1. **Mapa por repositório de produto.** Quando `site-kalainne`, Expert Guide ou Salon Pro estiverem abertos, gerar arquitetura com evidência de commit (`meta.repository` + `--repo-root`). O recibo prova arquivo e linha; não prova que o deploy está saudável.
+1. **Mapa por repositório de produto.** Quando `kalainne-professional-sites` ou `kalainne-salao-inteligente-app` estiverem abertos, gerar arquitetura com evidência de commit (`meta.repository` + `--repo-root`). O recibo prova arquivo e linha; não prova que o deploy está saudável. Expert Guide e Salon Pro entram só se a frente correspondente estiver ativa.
 2. **Delta de arquitetura.** Comparar duas versões validadas do mesmo produto com `archify compare` antes de merge. O delta lista fatos incluídos, removidos, alterados e movidos. Ele não declara risco nem autoriza merge.
-3. **Drift Lovable e site.** Dois mapas de arquitetura, um por superfície, e um delta entre eles. O alerta é a diferença autoral, não um crawler novo.
+3. **Drift Lovable e site.** Dois mapas de arquitetura, um por superfície, e um delta entre eles, quando essa frente for retomada. O alerta é a diferença autoral, não um crawler novo.
 4. **Piso de modelo ordinário.** Rodar os cinco casos de `benchmarks/ordinary-model-floor` com o mesmo prompt, o mesmo commit e tentativa 1 congelada, para cada modelo que for escrever IR na Kalainne. O harness não chama provedor; o runner externo guarda o transcript.
 5. **Locale `pt-BR` no viewer.** Traduzir só a interface fixa do viewer. Exige schema, cópia e testes do Archify. Os rótulos dos mapas da Kalainne já podem ficar em português sem essa fatia.
 6. **Registro do link.** Ops anexa o HTML, ou o link do artefato, na página do projeto no Notion. Este repositório não escreve no Notion sozinho.
@@ -150,11 +224,12 @@ A suíte exige os três JSON em `showcase`, confere que o HTML commitado é o `d
 
 ## Evidência usada
 
-- [Projeto Intellig Kalainne](https://app.notion.com/p/3208ee7965798065ab8afc50ab3f1396), em andamento, lido em 19/10/2026 (edição da página em 14/10/2026).
-- [Registro deste encaixe](https://app.notion.com/p/3fe8ee796579814381c8e482bf2120bf), criado em 19/10/2026 como página filha do Projeto Intellig.
-- [Plano estratégico de agentes](https://app.notion.com/p/3f28ee79657981888c7cd18ce128f144), versão 1.0 de 06/10/2026.
-- [Registro operacional de agentes](https://app.notion.com/p/3f28ee796579819aab45d912e985c26a), 06/10/2026.
+- [Projeto Intellig Kalainne](https://app.notion.com/p/3208ee7965798065ab8afc50ab3f1396), lido em 19/10/2026 e de novo na atualização de 30/11/2026.
+- [Registro deste encaixe](https://app.notion.com/p/3fe8ee796579814381c8e482bf2120bf), criado em 19/10/2026 como página filha do Projeto Intellig; bloco de 30/11 anexado sem apagar o histórico.
+- [PMO Executivo](https://app.notion.com/p/3468ee79657981908fd1e0f7cb759bc3), [Hub estratégico](https://app.notion.com/p/3398ee796579800b8d2ff8733d60cd58), [Central de Marca](https://app.notion.com/p/3748ee79657981258597c705bda3c455) e [Registro operacional](https://app.notion.com/p/3f28ee796579819aab45d912e985c26a), lidos em 30/11/2026.
+- [Plano estratégico de agentes](https://app.notion.com/p/3f28ee79657981888c7cd18ce128f144), versão 1.0 de 06/10/2026, agora histórico em relação ao enxugamento de 30/11.
 - [Spec Hermes](https://app.notion.com/p/3f28ee79657981de9be4e792ed793a98), modo spec, edição 07/10/2026.
-- [Hub estratégico](https://app.notion.com/p/3398ee796579800b8d2ff8733d60cd58), edição 16/10/2026, citado como fonte de estratégia.
+- Auditoria dos 49 repositórios privados, 30/11/2026, em `/workspace/kalainne/auditoria-repos/RELATORIO.md`.
+- Mapa de arquivamento dos 13 agentes, 30/11/2026, em `/workspace/kalainne/reestruturacao-agentes/MAPA_ARQUIVAMENTO.md`.
 
-Supermemory constava em erro no inventário de 06/10/2026 e nesta sessão o conector também falhou na descoberta. A integração não depende dele.
+Supermemory constava em erro no inventário de 06/10/2026 e não é dependência desta integração.

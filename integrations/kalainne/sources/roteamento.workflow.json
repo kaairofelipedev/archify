@@ -2,7 +2,7 @@
   "schema_version": 2,
   "diagram_type": "workflow",
   "meta": {
-    "title": "Roteamento Kalainne",
+    "title": "Roteamento Kalainne 30/11/2026",
     "output": "integrations/kalainne/artifacts/roteamento.workflow.html",
     "quality_profile": "showcase",
     "animation": "trace",
@@ -10,94 +10,272 @@
       {
         "id": "caminho-mapa",
         "label": "Pedido até o registro",
-        "focus": ["pedido", "triagem", "leitura", "mapa", "entrega", "registro"],
+        "focus": [
+          "pedido",
+          "triagem",
+          "leitura",
+          "mapa",
+          "entrega",
+          "registro"
+        ],
         "note": "Um pedido estrutural lê a fonte, gera um mapa validado e só então o agente dono executa."
       },
       {
         "id": "marca",
         "label": "Marca e rascunho",
-        "focus": ["entrega", "guardian", "rascunho"],
-        "note": "Se a saída toca a marca, o Guardian emite parecer. Sem aprovação, a saída permanece rascunho."
+        "focus": [
+          "entrega",
+          "guardian",
+          "rascunho"
+        ],
+        "note": "Fluxo de marca: autor, Guardiã da Marca, Kairo, só então publicar. Sem OK, a saída permanece rascunho com o selo EXEMPLO."
       },
       {
         "id": "prova",
         "label": "Prova Archify",
-        "focus": ["leitura", "mapa", "entrega"],
+        "focus": [
+          "leitura",
+          "mapa",
+          "entrega"
+        ],
         "note": "O mapa só segue adiante depois que o CLI aceita o JSON."
       }
     ]
   },
   "lanes": [
-    { "id": "fluxo", "label": "Pedido até o registro" },
-    { "id": "parada", "label": "Marca e parada", "variant": "exception" }
+    {
+      "id": "fluxo",
+      "label": "Pedido até o registro"
+    },
+    {
+      "id": "parada",
+      "label": "Marca e parada",
+      "variant": "exception"
+    }
   ],
   "phases": [
-    { "id": "entrada", "label": "Entrada", "fromCol": 0, "toCol": 1 },
-    { "id": "contexto", "label": "Contexto e prova", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
-    { "id": "saida", "label": "Entrega", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+    {
+      "id": "entrada",
+      "label": "Entrada",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "contexto",
+      "label": "Contexto e prova",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "saida",
+      "label": "Entrega",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
   ],
   "groups": [
-    { "id": "prova", "label": "Prova do mapa", "lane": "fluxo", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
-    { "id": "bloqueio", "label": "Sem envio automático", "lane": "parada", "fromCol": 4, "toCol": 5, "variant": "security" }
+    {
+      "id": "prova",
+      "label": "Prova do mapa",
+      "lane": "fluxo",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "bloqueio",
+      "label": "Sem envio automático",
+      "lane": "parada",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "security"
+    }
   ],
-  "mainPath": ["pedido", "triagem", "leitura", "mapa", "entrega", "registro"],
+  "mainPath": [
+    "pedido",
+    "triagem",
+    "leitura",
+    "mapa",
+    "entrega",
+    "registro"
+  ],
   "semanticChecks": {
-    "allowedRoots": ["pedido"],
-    "allowedTerminals": ["registro", "rascunho"],
+    "allowedRoots": [
+      "pedido"
+    ],
+    "allowedTerminals": [
+      "registro",
+      "rascunho"
+    ],
     "requiredEdges": [
-      { "from": "leitura", "to": "mapa" },
-      { "from": "mapa", "to": "entrega" },
-      { "from": "entrega", "to": "guardian" }
+      {
+        "from": "leitura",
+        "to": "mapa"
+      },
+      {
+        "from": "mapa",
+        "to": "entrega"
+      },
+      {
+        "from": "entrega",
+        "to": "guardian"
+      }
     ],
     "requiredPaths": [
-      { "from": "pedido", "to": "registro" }
+      {
+        "from": "pedido",
+        "to": "registro"
+      }
     ]
   },
   "nodes": [
-    { "id": "pedido", "lane": "fluxo", "col": 0, "type": "external", "label": "Pedido", "sublabel": "Kairo" },
-    { "id": "triagem", "lane": "fluxo", "col": 1, "type": "backend", "label": "Triagem", "sublabel": "Primary" },
-    { "id": "leitura", "lane": "fluxo", "col": 2, "type": "database", "label": "Leitura", "sublabel": "Notion ou Drive" },
-    { "id": "mapa", "lane": "fluxo", "col": 3, "type": "backend", "label": "Mapa", "sublabel": "Archify", "tag": "showcase" },
-    { "id": "entrega", "lane": "fluxo", "col": 4, "type": "frontend", "label": "Execução", "sublabel": "agente dono" },
-    { "id": "registro", "lane": "fluxo", "col": 5, "type": "database", "label": "Registro", "sublabel": "link no Notion" },
-    { "id": "guardian", "lane": "parada", "col": 4, "type": "security", "label": "Guardian", "sublabel": "se toca marca" },
-    { "id": "rascunho", "lane": "parada", "col": 5, "type": "security", "label": "Rascunho", "sublabel": "sem envio", "tag": "handoff" }
+    {
+      "id": "pedido",
+      "lane": "fluxo",
+      "col": 0,
+      "type": "external",
+      "label": "Pedido",
+      "sublabel": "Kairo"
+    },
+    {
+      "id": "triagem",
+      "lane": "fluxo",
+      "col": 1,
+      "type": "backend",
+      "label": "Triagem",
+      "sublabel": "Kalainne Central"
+    },
+    {
+      "id": "leitura",
+      "lane": "fluxo",
+      "col": 2,
+      "type": "database",
+      "label": "Leitura",
+      "sublabel": "Notion ou Drive"
+    },
+    {
+      "id": "mapa",
+      "lane": "fluxo",
+      "col": 3,
+      "type": "backend",
+      "label": "Mapa",
+      "sublabel": "Archify",
+      "tag": "showcase"
+    },
+    {
+      "id": "entrega",
+      "lane": "fluxo",
+      "col": 4,
+      "type": "frontend",
+      "label": "Execução",
+      "sublabel": "agente dono"
+    },
+    {
+      "id": "registro",
+      "lane": "fluxo",
+      "col": 5,
+      "type": "database",
+      "label": "Registro",
+      "sublabel": "link no Notion"
+    },
+    {
+      "id": "guardian",
+      "lane": "parada",
+      "col": 4,
+      "type": "security",
+      "label": "Guardiã",
+      "sublabel": "se toca marca"
+    },
+    {
+      "id": "rascunho",
+      "lane": "parada",
+      "col": 5,
+      "type": "security",
+      "label": "Rascunho",
+      "sublabel": "selo EXEMPLO",
+      "tag": "handoff"
+    }
   ],
   "edges": [
-    { "id": "pedir", "from": "pedido", "to": "triagem", "variant": "emphasis" },
-    { "id": "contexto", "from": "triagem", "to": "leitura", "label": "contexto", "variant": "default" },
-    { "id": "estrutura", "from": "leitura", "to": "mapa", "label": "estrutura", "variant": "emphasis" },
-    { "id": "artefato", "from": "mapa", "to": "entrega", "label": "artefato", "variant": "emphasis" },
-    { "id": "link", "from": "entrega", "to": "registro", "label": "link", "variant": "default" },
-    { "id": "marca", "from": "entrega", "to": "guardian", "label": "marca", "variant": "security", "role": "branch" },
-    { "id": "ajustar", "from": "guardian", "to": "rascunho", "label": "ajustar", "variant": "security", "role": "error" }
+    {
+      "id": "pedir",
+      "from": "pedido",
+      "to": "triagem",
+      "variant": "emphasis"
+    },
+    {
+      "id": "contexto",
+      "from": "triagem",
+      "to": "leitura",
+      "label": "contexto",
+      "variant": "default"
+    },
+    {
+      "id": "estrutura",
+      "from": "leitura",
+      "to": "mapa",
+      "label": "estrutura",
+      "variant": "emphasis"
+    },
+    {
+      "id": "artefato",
+      "from": "mapa",
+      "to": "entrega",
+      "label": "artefato",
+      "variant": "emphasis"
+    },
+    {
+      "id": "link",
+      "from": "entrega",
+      "to": "registro",
+      "label": "link",
+      "variant": "default"
+    },
+    {
+      "id": "marca",
+      "from": "entrega",
+      "to": "guardian",
+      "label": "marca",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "ajustar",
+      "from": "guardian",
+      "to": "rascunho",
+      "label": "ajustar",
+      "variant": "security",
+      "role": "error"
+    }
   ],
   "cards": [
     {
       "dot": "emerald",
-      "title": "Caminho feliz",
+      "title": "Caminho feliz em 30/11/2026",
       "items": [
-        "Primary escolhe um dono e não executa o trabalho especializado",
+        "Kalainne Central, já com persona v3.1 no app, escolhe um dos 8 donos e não executa o trabalho especializado",
         "Mapa estrutural só segue depois da validação do Archify",
-        "O registro no Notion guarda o link do artefato"
+        "O registro no Notion guarda o link do artefato; o Canvas Central acompanha o pulso"
       ]
     },
     {
       "dot": "rose",
       "title": "Parada obrigatória",
       "items": [
-        "Marca, publicação, gasto e mensagem externa não seguem sozinhos",
-        "O Guardian bloqueia nome antigo, desconto e claim sem base",
-        "A saída padrão continua sendo rascunho ou handoff"
+        "Marca, publicação, gasto, merge, deploy, DNS e mensagem externa não seguem sozinhos",
+        "Fluxo: autor, Guardiã da Marca, Kairo, só então publicar",
+        "A saída padrão continua sendo rascunho com o selo EXEMPLO, ou handoff"
       ]
     },
     {
       "dot": "amber",
-      "title": "O que este fluxo não afirma",
+      "title": "Regras de oferta e o que este fluxo não afirma",
       "items": [
-        "Não descreve um runtime já ligado aos Grok Bots",
-        "Não depende de Hermes, n8n ou WhatsApp",
-        "Não transforma o diagrama em fonte de verdade no lugar do Notion"
+        "Black e ofertas: só bonificação, sem desconto; exceção B2B só com OK escrito do Kairo, caso a caso",
+        "Não descreve um runtime já ligado aos Grok Bots e não depende de Hermes, n8n ou WhatsApp automático",
+        "Não substitui o Git na marca e no produto, nem o Notion no PMO"
       ]
     }
   ]
