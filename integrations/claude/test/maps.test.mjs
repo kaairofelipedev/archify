@@ -54,3 +54,13 @@ test('site map leaves the shop open and bans deploy from copies', () => {
   assert.equal(site.includes('[A CONFIRMAR]'), true);
   assert.equal(site.includes('nunca origem'), true);
 });
+
+test('templates exist, stay in Portuguese and keep the safety rules', () => {
+  const dir = path.join(repoRoot, 'integrations/claude/modelos');
+  const files = ['README.md', 'handoff-sessao.md', 'pedido-ao-kairo.md', 'pr-rascunho.md', 'registro-de-tarefa.md', 'nota-de-memoria.md', 'padrao-de-caminhos.md'];
+  for (const f of files) assert.equal(fs.existsSync(path.join(dir, f)), true, f);
+  const forbidden = /notion|nuvemshop|@gmail|desconto|astroquat|R\$\s?\d/i;
+  for (const f of files) assert.equal(forbidden.test(fs.readFileSync(path.join(dir, f), 'utf8')), false, `${f} has a forbidden term`);
+  const paths = fs.readFileSync(path.join(dir, 'padrao-de-caminhos.md'), 'utf8');
+  for (const needle of ['Backups Unificados', 'Backups - D', 'Regra 17', 'Regra 22', 'Regra 19']) assert.equal(paths.includes(needle), true, needle);
+});

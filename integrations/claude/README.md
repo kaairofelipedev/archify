@@ -32,6 +32,9 @@ Cada mapa tem 2 a 3 visões (`views`) para ler por partes. Quando uma fonte muda
 
 Pendências que dependem do PC ou do Kairo ficam marcadas `[A CONFIRMAR]` dentro dos mapas.
 
+## Modelos
+Arquivos para copiar e preencher em `modelos/` (handoff, pedido ao Kairo, PR em rascunho, linha do log, nota de memória, padrão de caminhos). Índice em `modelos/README.md`.
+
 ## Comandos
 ```bash
 node archify/bin/archify.mjs validate <tipo> integrations/claude/sources/<arquivo>.json --quality showcase --json
