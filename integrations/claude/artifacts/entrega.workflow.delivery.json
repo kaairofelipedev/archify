@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "67b0bc13-893e-4275-aa5d-af2b24c22804",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/tmp/ar/integrations/claude/sources/entrega.workflow.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/entrega.workflow.html",
+  "specification": {
+    "sha256": "b25e2d8771520f8c71d18fa090f60b0f0ee9c9062d06537bd425f353f0e48ab2",
+    "bytes": 5155
+  },
+  "artifact": {
+    "sha256": "31181877660d205406ae9c6933ca437608ae8f45bb46023747daf297022c8be8",
+    "bytes": 932260
+  }
+}

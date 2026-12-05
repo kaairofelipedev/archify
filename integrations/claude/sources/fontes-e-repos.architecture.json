@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Fontes de verdade e repos do Claude",
+    "output": "integrations/claude/artifacts/fontes-e-repos.architecture.html",
+    "quality_profile": "showcase",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "precedencia",
+        "label": "Quem vale em conflito",
+        "focus": [
+          "claude",
+          "master",
+          "indice",
+          "hub"
+        ],
+        "note": "Master de marca primeiro, depois índice e produtos, depois nomes proibidos e caminhos canônicos. O mapa não é fonte."
+      },
+      {
+        "id": "entrega",
+        "label": "Do pedido ao PR",
+        "focus": [
+          "kairo",
+          "claude",
+          "validador",
+          "pr"
+        ],
+        "note": "Todo texto publicável passa pelo validador. A saída padrão é PR em rascunho; merge só com pedido do Kairo."
+      },
+      {
+        "id": "fronteira",
+        "label": "Ferramentas externas",
+        "focus": [
+          "ext",
+          "claude"
+        ],
+        "note": "Codex, Cursor, Kimi e Antigravity são só leitura: servem de referência e exemplo, nunca de fonte."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "kairo",
+      "type": "external",
+      "label": "Kairo",
+      "sublabel": "CEO, decisão de negócio",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "claude",
+      "type": "backend",
+      "label": "Claude",
+      "sublabel": "Code, Cowork, Projects",
+      "pos": [
+        300,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "tag": "dono do fluxo"
+    },
+    {
+      "id": "master",
+      "type": "database",
+      "label": "Master de marca",
+      "sublabel": "kalainne-professional-sites/docs/master",
+      "pos": [
+        560,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "tag": "precedência 1"
+    },
+    {
+      "id": "indice",
+      "type": "database",
+      "label": "Índice e produtos",
+      "sublabel": "INDICE_MESTRE e _produtos_unificados",
+      "pos": [
+        560,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "tag": "precedência 2-3"
+    },
+    {
+      "id": "hub",
+      "type": "backend",
+      "label": "central-kalainne-hub",
+      "sublabel": "geradores, validador, gestão",
+      "pos": [
+        820,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "site",
+      "type": "frontend",
+      "label": "Site oficial",
+      "sublabel": "kalainne-professional-sites",
+      "pos": [
+        820,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "validador",
+      "type": "security",
+      "label": "Validador",
+      "sublabel": "validador_kalainne.py",
+      "pos": [
+        820,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "tag": "bloqueia crítico"
+    },
+    {
+      "id": "pr",
+      "type": "cloud",
+      "label": "PR em rascunho",
+      "sublabel": "GitHub kaairofelipedev",
+      "pos": [
+        560,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "plugin",
+      "type": "backend",
+      "label": "Plugin",
+      "sublabel": "kalainne-plugin, Regra 24",
+      "pos": [
+        300,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "ext",
+      "type": "external",
+      "label": "Ferramentas externas",
+      "sublabel": "Codex, Cursor, Kimi, Antigravity",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ],
+      "tag": "só leitura"
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Fontes de verdade",
+      "wraps": [
+        "master",
+        "indice"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Gates e entrega",
+      "wraps": [
+        "validador",
+        "pr"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "pedido",
+      "from": "kairo",
+      "to": "claude",
+      "label": "pedido",
+      "variant": "emphasis"
+    },
+    {
+      "id": "le-master",
+      "from": "claude",
+      "to": "master",
+      "label": "lê primeiro",
+      "variant": "default",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "le-indice",
+      "from": "claude",
+      "to": "indice",
+      "label": "lê",
+      "variant": "default"
+    },
+    {
+      "id": "opera-hub",
+      "from": "indice",
+      "to": "hub",
+      "label": "dados do hub",
+      "variant": "default"
+    },
+    {
+      "id": "site-master",
+      "from": "master",
+      "to": "site",
+      "label": "mora no repo do site",
+      "variant": "dashed"
+    },
+    {
+      "id": "gate",
+      "from": "hub",
+      "to": "validador",
+      "label": "gate",
+      "variant": "security"
+    },
+    {
+      "id": "valida-pr",
+      "from": "validador",
+      "to": "pr",
+      "label": "exit 0 ou justificado",
+      "variant": "security"
+    },
+    {
+      "id": "plugin-pr",
+      "from": "plugin",
+      "to": "pr",
+      "label": "instalador regerado",
+      "variant": "default"
+    },
+    {
+      "id": "claude-plugin",
+      "from": "claude",
+      "to": "plugin",
+      "label": "skills",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "ref",
+      "from": "ext",
+      "to": "claude",
+      "label": "referência, nunca fonte",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Precedência (em conflito vale a de cima)",
+      "items": [
+        "1 master de marca (docs/master/CLAUDE.md no repo do site oficial)",
+        "2 INDICE_MESTRE.json (completo só no PC; na nuvem, o LITE)",
+        "3 _produtos_unificados por SKU",
+        "4 NOMES_PROIBIDOS.json",
+        "5 CAMINHOS_CANONICOS.md"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Repos por papel",
+      "items": [
+        "hub: fonte operacional, índice, geradores, validador",
+        "plugin: skills e instalador; estúdio visual e image-gen: imagem e vídeo",
+        "notebooklm-automation, qa-factory, ai-platform e orchestrator: pipelines e governança",
+        "site-kalainne: só histórico e ponteiro; archify: mapas verificados"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Travas",
+      "items": [
+        "Nada apagado; backup só no Drive e nunca dentro de D:\\Projects",
+        "Pastas de ferramenta externa só leitura",
+        "Dado não confirmado vira [A CONFIRMAR]",
+        "Fonte de PMO e estado: hub, RADAR e DECISOES_ABERTAS"
+      ]
+    }
+  ]
+}

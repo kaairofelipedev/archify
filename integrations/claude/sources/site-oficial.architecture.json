@@ -1,0 +1,286 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Site oficial: pedaços e travas",
+    "views": [
+      {
+        "id": "stack",
+        "label": "Stack",
+        "focus": [
+          "sites",
+          "cf",
+          "d1"
+        ],
+        "note": "Vinext em Cloudflare Workers com D1."
+      },
+      {
+        "id": "publicar",
+        "label": "Publicar",
+        "focus": [
+          "canonica",
+          "copias",
+          "kairo"
+        ],
+        "note": "Só da cópia canônica e só com pedido do Kairo. Cópias em Codex e Cursor são leitura."
+      },
+      {
+        "id": "vendas",
+        "label": "Vendas",
+        "focus": [
+          "loja",
+          "erp"
+        ],
+        "note": "Loja e portal B2B ainda a confirmar; as vendas reais rodam no ERP."
+      }
+    ],
+    "output": "integrations/claude/artifacts/site-oficial.architecture.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "components": [
+    {
+      "id": "kairo",
+      "type": "external",
+      "label": "Kairo",
+      "sublabel": "pede publicação",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "sites",
+      "type": "frontend",
+      "label": "Site oficial",
+      "sublabel": "kalainne-professional-sites",
+      "pos": [
+        300,
+        200
+      ],
+      "tag": "Vinext",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "cf",
+      "type": "cloud",
+      "label": "Cloudflare Workers",
+      "sublabel": "execução",
+      "pos": [
+        560,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "d1",
+      "type": "database",
+      "label": "D1",
+      "sublabel": "dados do site",
+      "pos": [
+        820,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "master",
+      "type": "database",
+      "label": "Master de marca",
+      "sublabel": "docs/master",
+      "pos": [
+        300,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "qa",
+      "type": "security",
+      "label": "QA Factory",
+      "sublabel": "smoke, e2e, axe, SEO",
+      "pos": [
+        560,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "canonica",
+      "type": "backend",
+      "label": "Cópia canônica",
+      "sublabel": "D:\\Projects\\kalainne-professional-sites",
+      "pos": [
+        300,
+        360
+      ],
+      "tag": "única origem",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "copias",
+      "type": "external",
+      "label": "Outras cópias",
+      "sublabel": "Codex, Cursor, sandboxes",
+      "pos": [
+        560,
+        360
+      ],
+      "tag": "só leitura",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "loja",
+      "type": "external",
+      "label": "Loja e portal B2B",
+      "sublabel": "[A CONFIRMAR]",
+      "pos": [
+        820,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "erp",
+      "type": "external",
+      "label": "ERP Jamsoft",
+      "sublabel": "sem API pública",
+      "pos": [
+        820,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "legado",
+      "type": "frontend",
+      "label": "site-kalainne",
+      "sublabel": "legado, só ponteiro",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Plataforma",
+      "wraps": [
+        "cf",
+        "d1"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "s1",
+      "from": "kairo",
+      "to": "canonica",
+      "label": "pedido de deploy",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "s2",
+      "from": "canonica",
+      "to": "sites",
+      "label": "origem",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "s3",
+      "from": "sites",
+      "to": "cf",
+      "label": "deploy",
+      "variant": "default"
+    },
+    {
+      "id": "s4",
+      "from": "cf",
+      "to": "d1",
+      "label": "dados",
+      "variant": "default"
+    },
+    {
+      "id": "s5",
+      "from": "master",
+      "to": "sites",
+      "label": "regras de marca",
+      "variant": "dashed"
+    },
+    {
+      "id": "s6",
+      "from": "qa",
+      "to": "sites",
+      "label": "valida",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "s7",
+      "from": "copias",
+      "to": "canonica",
+      "label": "nunca origem",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Travas",
+      "items": [
+        "Publicar, deploy ou mudar audiência só da cópia canônica e só com pedido do Kairo",
+        "Cópias com o mesmo project_id podem sobrescrever o oficial",
+        "Nunca teste HTTP contra produção"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "A confirmar",
+      "items": [
+        "Loja e portal B2B",
+        "Qual site é canônico: decisão do Kairo"
+      ]
+    }
+  ]
+}

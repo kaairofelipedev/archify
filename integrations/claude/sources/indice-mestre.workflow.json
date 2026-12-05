@@ -1,0 +1,213 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Índice mestre: escrita segura (Regras 18 e 20)",
+    "views": [
+      {
+        "id": "escrita",
+        "label": "Escrita",
+        "focus": [
+          "ledger",
+          "patch",
+          "valida",
+          "registro"
+        ],
+        "note": "Ler o ledger, patch com backup, validar com perfil próprio e registrar."
+      },
+      {
+        "id": "aprovacao",
+        "label": "Aprovação",
+        "focus": [
+          "valida",
+          "hash",
+          "reaprova"
+        ],
+        "note": "Edição silenciosa invalida a aprovação: novo hash, preview, validador e nova aprovação."
+      }
+    ],
+    "output": "integrations/claude/artifacts/indice-mestre.workflow.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "lanes": [
+    {
+      "id": "fluxo",
+      "label": "Patch seguro"
+    },
+    {
+      "id": "parada",
+      "label": "Aprovação",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "a",
+      "label": "Antes",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "b",
+      "label": "Escrita",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    }
+  ],
+  "mainPath": [
+    "pedido",
+    "ledger",
+    "patch",
+    "valida",
+    "registro"
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "pedido"
+    ],
+    "allowedTerminals": [
+      "registro",
+      "reaprova"
+    ],
+    "requiredEdges": [
+      {
+        "from": "ledger",
+        "to": "patch"
+      },
+      {
+        "from": "patch",
+        "to": "valida"
+      }
+    ],
+    "requiredPaths": [
+      {
+        "from": "pedido",
+        "to": "registro"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "pedido",
+      "lane": "fluxo",
+      "col": 0,
+      "type": "external",
+      "label": "Mudança no índice",
+      "sublabel": "só via patch"
+    },
+    {
+      "id": "ledger",
+      "lane": "fluxo",
+      "col": 1,
+      "type": "database",
+      "label": "Ler o ledger",
+      "sublabel": "últimas ~20 linhas do changelog"
+    },
+    {
+      "id": "patch",
+      "lane": "fluxo",
+      "col": 2,
+      "type": "backend",
+      "label": "patch_indice_mestre.py",
+      "sublabel": "com backup"
+    },
+    {
+      "id": "valida",
+      "lane": "fluxo",
+      "col": 3,
+      "type": "security",
+      "label": "Validador",
+      "sublabel": "--perfil indice-mestre"
+    },
+    {
+      "id": "registro",
+      "lane": "fluxo",
+      "col": 4,
+      "type": "database",
+      "label": "Ledger e log",
+      "sublabel": "Regra 16: uma linha"
+    },
+    {
+      "id": "hash",
+      "lane": "parada",
+      "col": 3,
+      "type": "security",
+      "label": "Hash mudou",
+      "sublabel": "edição silenciosa"
+    },
+    {
+      "id": "reaprova",
+      "lane": "parada",
+      "col": 4,
+      "type": "external",
+      "label": "Nova aprovação",
+      "sublabel": "preview e validador"
+    }
+  ],
+  "edges": [
+    {
+      "id": "i1",
+      "from": "pedido",
+      "to": "ledger",
+      "label": "antes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "i2",
+      "from": "ledger",
+      "to": "patch",
+      "label": "estado atual",
+      "variant": "emphasis"
+    },
+    {
+      "id": "i3",
+      "from": "patch",
+      "to": "valida",
+      "label": "arquivo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "i4",
+      "from": "valida",
+      "to": "registro",
+      "label": "exit 0",
+      "variant": "emphasis"
+    },
+    {
+      "id": "i5",
+      "from": "valida",
+      "to": "hash",
+      "label": "aprovado antes",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "i6",
+      "from": "hash",
+      "to": "reaprova",
+      "label": "refazer",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Gates por SKU",
+      "items": [
+        "aprovado_para_uso, texto_rotulo, fabricante_confirmado, dossie_592",
+        "Dado não confirmado por Claudia, AD ou EKO vira [A CONFIRMAR]",
+        "Na nuvem só existe o índice LITE: o completo é do PC"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Nunca",
+      "items": [
+        "Editar INDICE_MESTRE.json à mão",
+        "Preço do LITE em material público"
+      ]
+    }
+  ]
+}

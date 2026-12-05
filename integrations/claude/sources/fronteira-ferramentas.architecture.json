@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Fronteira das ferramentas externas",
+    "views": [
+      {
+        "id": "regra",
+        "label": "Regra 19",
+        "focus": [
+          "ext1",
+          "ext2",
+          "gate",
+          "claude"
+        ],
+        "note": "Pastas de Codex, Cursor, Kimi e Antigravity: ler, visualizar e copiar. Nunca editar, mover ou apagar o original."
+      },
+      {
+        "id": "trabalho",
+        "label": "Onde o Claude escreve",
+        "focus": [
+          "claude",
+          "dproj",
+          "github",
+          "kairo"
+        ],
+        "note": "Trabalho próprio só em D:\\Projects e no GitHub, com PR em rascunho."
+      },
+      {
+        "id": "insumo",
+        "label": "Insumo, não regra",
+        "focus": [
+          "ext2",
+          "entrega",
+          "claude"
+        ],
+        "note": "Propostas dessas ferramentas são referência. Entram só depois da decisão do Kairo."
+      }
+    ],
+    "output": "integrations/claude/artifacts/fronteira-ferramentas.architecture.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "components": [
+    {
+      "id": "kairo",
+      "type": "external",
+      "label": "Kairo",
+      "sublabel": "decide o que entra",
+      "pos": [
+        560,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "claude",
+      "type": "backend",
+      "label": "Claude",
+      "sublabel": "Code, Cowork, Projects",
+      "pos": [
+        560,
+        200
+      ],
+      "tag": "dono do contexto",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "ext1",
+      "type": "external",
+      "label": "Codex e Cursor",
+      "sublabel": "pastas e clones próprios",
+      "pos": [
+        40,
+        40
+      ],
+      "tag": "só leitura",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "ext2",
+      "type": "external",
+      "label": "Kimi e Antigravity",
+      "sublabel": "pacotes e propostas",
+      "pos": [
+        40,
+        360
+      ],
+      "tag": "só leitura",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Regra 19",
+      "sublabel": "ler e copiar; nunca editar",
+      "pos": [
+        300,
+        200
+      ],
+      "tag": "blindagem",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "entrega",
+      "type": "backend",
+      "label": "Entrega por cópia",
+      "sublabel": "insumo com origem anotada",
+      "pos": [
+        300,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "dproj",
+      "type": "database",
+      "label": "D:\\Projects",
+      "sublabel": "canônico do Claude",
+      "pos": [
+        820,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "github",
+      "type": "cloud",
+      "label": "GitHub",
+      "sublabel": "PR em rascunho",
+      "pos": [
+        820,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Ferramentas externas",
+      "wraps": [
+        "ext1",
+        "ext2"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Trabalho do Claude",
+      "wraps": [
+        "dproj",
+        "github"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "f1",
+      "from": "ext1",
+      "to": "gate",
+      "label": "leitura",
+      "variant": "dashed"
+    },
+    {
+      "id": "f2",
+      "from": "ext2",
+      "to": "entrega",
+      "label": "propostas",
+      "variant": "dashed"
+    },
+    {
+      "id": "f3",
+      "from": "entrega",
+      "to": "gate",
+      "label": "anota a origem",
+      "variant": "default"
+    },
+    {
+      "id": "f4",
+      "from": "gate",
+      "to": "claude",
+      "label": "somente leitura",
+      "variant": "security"
+    },
+    {
+      "id": "f5",
+      "from": "kairo",
+      "to": "claude",
+      "label": "decide",
+      "variant": "emphasis",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "f6",
+      "from": "claude",
+      "to": "dproj",
+      "label": "escreve só aqui",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "f7",
+      "from": "claude",
+      "to": "github",
+      "label": "commit e PR",
+      "variant": "default"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "O que vale",
+      "items": [
+        "Ferramenta externa não é dona de contexto nem fonte",
+        "Em divergência vale o master e, depois, o hub",
+        "Pastas de backup do Drive e de D: também nunca são fonte"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Como aproveitar uma proposta",
+      "items": [
+        "Ler, extrair a ideia, reescrever no padrão do Claude",
+        "Anotar a origem como referência",
+        "Nada de copiar script, config ou fluxo para o repo sem decisão do Kairo"
+      ]
+    }
+  ]
+}

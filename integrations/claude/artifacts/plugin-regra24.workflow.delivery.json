@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5f858002-57fc-4837-97de-97711e9ddf63",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/tmp/ar/integrations/claude/sources/plugin-regra24.workflow.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/plugin-regra24.workflow.html",
+  "specification": {
+    "sha256": "480f24adce7ccaf62207873bf8db7378de329f16fca445c658d1d24b482d6acf",
+    "bytes": 4724
+  },
+  "artifact": {
+    "sha256": "5273775ae1c1e4f080c30f3696eda142a9c49961617a3b509a62663207ce213b",
+    "bytes": 930126
+  }
+}

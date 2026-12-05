@@ -8,8 +8,8 @@ Desenhe com Archify quando a tarefa falar de arquitetura, fluxo de trabalho, seq
 
 Mantenha um caminho principal, no máximo 12 nós primários, e o detalhe de apoio nas fichas. Fonte de verdade por tema:
 
-- Marca e produto: Git tem precedência. O checkout de vendas depois da Nuvemshop está `[A CONFIRMAR]`.
-- PMO: Notion (cronograma e PMO Executivo).
+- Marca e produto: Git tem precedência. Loja e portal B2B: `[A CONFIRMAR]` (a Nuvemshop saiu do plano do site em 29/10/2026).
+- PMO e estado: hub (`RADAR_ATUAL` e `DECISOES_ABERTAS`). O Notion está descontinuado.
 - Estratégia: Hub Estratégico 2026.
 - Artes: SOP no Drive empresa e ARTES PORTFOLIO.
 - Forma verificada: o JSON e o HTML que o `deliver` aceitar.
@@ -33,14 +33,14 @@ node archify/bin/archify.mjs deliver <tipo> <arquivo.json> <saida.html> --qualit
 ```
 
 5. Uma entrega com saída diferente de zero não é sucesso. O artefato anterior permanece.
-6. Devolva os caminhos exatos do JSON e do HTML. O registro no Notion guarda o link; o chat não vira arquivo canônico.
+6. Devolva os caminhos exatos do JSON e do HTML. O link do artefato vai no handoff ou no RADAR do hub; o chat não vira arquivo canônico.
 7. Não regrave o HTML à mão.
 
 ## Roteamento
 
 Pedido do Kairo entra no Kalainne Central. Em 30/11/2026 os 8 agentes já foram renomeados no app e receberam as personas v3.1: Kalainne Central, Guardiã da Marca, Operações, Studio Visual, Marketing, Vendas B2B, Atendimento e Engenharia. Os 13 agentes a arquivar ainda não foram arquivados. O Central escolhe um dono entre os 8 que ficam. Se a saída toca marca, a Guardiã da Marca emite parecer. O fluxo é autor, Guardiã, Kairo, só então publicar. Publicação, gasto, merge, deploy, DNS e mensagem externa esperam aprovação humana e saem como rascunho com o selo `[EXEMPLO — precisa OK Kairo] APROVAR` até lá.
 
-Decisões de 30/11/2026: o PR #29 de kalainne-professional-sites foi mesclado; site-kalainne está congelado como legado; o app de salão principal é kalainne-salao-inteligente-app; Git tem precedência para marca e produto e o Notion tem precedência para o PMO; vendas depois da Nuvemshop usam outro checkout, qual: `[A CONFIRMAR]`.
+Decisões de 30/11/2026: o PR #29 de kalainne-professional-sites foi mesclado; site-kalainne está congelado como legado; o app de salão principal é kalainne-salao-inteligente-app; Git tem precedência para marca e produto e o hub é o painel de estado e do PMO; loja e portal B2B: `[A CONFIRMAR]`, porque a Nuvemshop saiu do plano do site em 29/10/2026.
 
 Ofertas: só bonificação, sem desconto. Exceção no B2B só com OK escrito do Kairo, caso a caso.
 
@@ -52,4 +52,4 @@ Cursor local e Cursor Cloud chamam este mesmo CLI. O modelo pode ser outro; o re
 - `integrations/kalainne/sources/roteamento.workflow.json`
 - `integrations/kalainne/sources/conhecimento.dataflow.json`
 
-Atualize esses arquivos quando a fonte no Notion ou as decisões do Kairo mudarem. Depois de alterar o JSON, rode `validate` e `deliver`. Não regrave o HTML à mão.
+Atualize esses arquivos quando a fonte no hub ou as decisões do Kairo mudarem. Depois de alterar o JSON, rode `validate` e `deliver`. Não regrave o HTML à mão.

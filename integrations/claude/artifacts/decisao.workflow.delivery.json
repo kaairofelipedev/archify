@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "eb3670c7-a805-423e-b4a0-b455f2785530",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/tmp/ar/integrations/claude/sources/decisao.workflow.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/decisao.workflow.html",
+  "specification": {
+    "sha256": "e53e6a1e33cfb43623ff715e9636dece35da4bfc0ec082c3e9054c85dffc8959",
+    "bytes": 4896
+  },
+  "artifact": {
+    "sha256": "9b15104f58a7053ba3c5bcdd5208e59ab6020124c76b77cfb152326d6279afc0",
+    "bytes": 932238
+  }
+}

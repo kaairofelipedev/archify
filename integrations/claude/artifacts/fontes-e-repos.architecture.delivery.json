@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "b4a7ac4f-cad4-400e-bb34-0c25d62e7c76",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/tmp/ar/integrations/claude/sources/fontes-e-repos.architecture.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/fontes-e-repos.architecture.html",
+  "specification": {
+    "sha256": "0f7801a7685bbd0cee4b4d1a4a312adc636d5cdbb83f1afc81b7f0207bafc6b4",
+    "bytes": 6768
+  },
+  "artifact": {
+    "sha256": "147703b60967750afc6802ac7c07d0f1b8ee8620759277c44e5ff96b3a43404d",
+    "bytes": 942134
+  }
+}

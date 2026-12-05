@@ -26,7 +26,7 @@
           "central",
           "eng",
           "produtos",
-          "notion"
+          "hub"
         ],
         "note": "PR #29 mesclado no site oficial. site-kalainne é legado. App principal: kalainne-salao-inteligente-app."
       },
@@ -37,7 +37,7 @@
           "cursor_local",
           "cursor_cloud",
           "archify",
-          "notion"
+          "hub"
         ],
         "note": "Cursor local e Cursor Cloud chamam o mesmo CLI. O artefato volta como mapa, sem virar memória de chat."
       },
@@ -146,10 +146,10 @@
       "tag": "dos 8 que ficam"
     },
     {
-      "id": "notion",
+      "id": "hub",
       "type": "database",
-      "label": "Notion",
-      "sublabel": "PMO, Hub, Registro",
+      "label": "Hub",
+      "sublabel": "RADAR e DECISOES_ABERTAS",
       "pos": [
         300,
         400
@@ -248,7 +248,7 @@
       "kind": "region",
       "label": "PMO e artes",
       "wraps": [
-        "notion",
+        "hub",
         "drive"
       ]
     },
@@ -326,7 +326,7 @@
     {
       "id": "mapas",
       "from": "archify",
-      "to": "notion",
+      "to": "hub",
       "label": "mapas, não chat",
       "variant": "dashed"
     }
@@ -346,7 +346,7 @@
       "title": "Papel do Archify e das fontes",
       "items": [
         "Compila JSON tipado em HTML verificável para Cursor local e Cloud",
-        "Git tem precedência para marca e produto; Notion tem precedência para o PMO. Drive guarda SOP e artes",
+        "Git tem precedência para marca e produto; o hub é o painel de estado e do PMO (RADAR_ATUAL e DECISOES_ABERTAS). Drive guarda SOP e artes",
         "Canvas Central: cursor.com/canvas/store-0ad463bf-76d7-421b-b7f7-3c4a7db8ca81/7860533c-5dc0-4c93-b4c1-bb14372e3948"
       ]
     },
@@ -357,7 +357,7 @@
         "Hermes segue em modo spec, sem aresta operacional; não é nó deste mapa",
         "13 agentes saem pelo MAPA_ARQUIVAMENTO.md, só depois do OK e da função de arquivo do app",
         "Lovable (Expert Guide, Salon Pro) e outros 4 apps de salão ficam nas fichas; o app de salão principal é o kalainne-salao-inteligente-app",
-        "PR #29 de kalainne-professional-sites mesclado; site-kalainne congelado como legado; checkout de vendas pós-Nuvemshop: [A CONFIRMAR]"
+        "PR #29 de kalainne-professional-sites mesclado; site-kalainne congelado como legado; loja e portal B2B: [A CONFIRMAR]"
       ]
     }
   ]

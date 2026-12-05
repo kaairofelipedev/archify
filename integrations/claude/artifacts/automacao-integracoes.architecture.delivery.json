@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "d77553c6-63bb-43dc-93ce-bdfda8b08b21",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/tmp/ar/integrations/claude/sources/automacao-integracoes.architecture.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/automacao-integracoes.architecture.html",
+  "specification": {
+    "sha256": "5f895a1be08af6acde98129b670c4d863195e3f7b7520345a950da267deb3cb0",
+    "bytes": 5089
+  },
+  "artifact": {
+    "sha256": "a2c1a9e2b4337217e820950a38abce013579af4b49aa23cffcab6d68dd3cc47f",
+    "bytes": 933743
+  }
+}

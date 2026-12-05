@@ -58,7 +58,7 @@ test('30/11 maps record applied personas and open Kairo decisions', () => {
     assert.match(readme, new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }
   const mapText = JSON.stringify(architecture);
-  for (const fact of ['PR #29', 'congelado como legado', 'kalainne-salao-inteligente-app', '[A CONFIRMAR]', 'Git tem precedência para marca e produto', 'Notion tem precedência para o PMO']) {
+  for (const fact of ['PR #29', 'congelado como legado', 'kalainne-salao-inteligente-app', '[A CONFIRMAR]', 'Git tem precedência para marca e produto', 'o hub é o painel de estado e do PMO']) {
     assert.match(mapText, new RegExp(fact.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
     assert.match(readme, new RegExp(fact.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
   }

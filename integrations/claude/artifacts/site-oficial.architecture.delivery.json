@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "49752b91-583d-4772-922c-6799123bcaba",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/tmp/ar/integrations/claude/sources/site-oficial.architecture.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/site-oficial.architecture.html",
+  "specification": {
+    "sha256": "181bba44953fc865b1db87cf46d433260000e1042207588c9146e3edef010aa1",
+    "bytes": 5299
+  },
+  "artifact": {
+    "sha256": "a9a80b52d81ddefe88554645441f1be0e1156b7768ffc6c9d7a3d409ed4146e5",
+    "bytes": 937463
+  }
+}

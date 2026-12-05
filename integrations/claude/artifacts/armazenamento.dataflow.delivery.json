@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "e93a4748-8043-4e52-ab1a-78569eb0076c",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/tmp/ar/integrations/claude/sources/armazenamento.dataflow.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/armazenamento.dataflow.html",
+  "specification": {
+    "sha256": "8b2af50319f2e664d5d940559723647afa5894019ffdb90864e55443a6d1c329",
+    "bytes": 4725
+  },
+  "artifact": {
+    "sha256": "b68b0b5b5f0792976325068769cd208f3be2b5788244d0600c8ccae5b54b958a",
+    "bytes": 928310
+  }
+}

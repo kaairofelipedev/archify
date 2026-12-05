@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "id": "claude",
+  "role": "claude-structure-maps",
+  "quality_profile": "showcase",
+  "maps": [
+    {
+      "type": "dataflow",
+      "source": "integrations/claude/sources/armazenamento.dataflow.json",
+      "artifact": "integrations/claude/artifacts/armazenamento.dataflow.html"
+    },
+    {
+      "type": "architecture",
+      "source": "integrations/claude/sources/automacao-integracoes.architecture.json",
+      "artifact": "integrations/claude/artifacts/automacao-integracoes.architecture.html"
+    },
+    {
+      "type": "workflow",
+      "source": "integrations/claude/sources/decisao.workflow.json",
+      "artifact": "integrations/claude/artifacts/decisao.workflow.html"
+    },
+    {
+      "type": "workflow",
+      "source": "integrations/claude/sources/entrega.workflow.json",
+      "artifact": "integrations/claude/artifacts/entrega.workflow.html"
+    },
+    {
+      "type": "architecture",
+      "source": "integrations/claude/sources/fontes-e-repos.architecture.json",
+      "artifact": "integrations/claude/artifacts/fontes-e-repos.architecture.html"
+    },
+    {
+      "type": "architecture",
+      "source": "integrations/claude/sources/fronteira-ferramentas.architecture.json",
+      "artifact": "integrations/claude/artifacts/fronteira-ferramentas.architecture.html"
+    },
+    {
+      "type": "dataflow",
+      "source": "integrations/claude/sources/handoff-memoria.dataflow.json",
+      "artifact": "integrations/claude/artifacts/handoff-memoria.dataflow.html"
+    },
+    {
+      "type": "dataflow",
+      "source": "integrations/claude/sources/imagem-video.dataflow.json",
+      "artifact": "integrations/claude/artifacts/imagem-video.dataflow.html"
+    },
+    {
+      "type": "workflow",
+      "source": "integrations/claude/sources/indice-mestre.workflow.json",
+      "artifact": "integrations/claude/artifacts/indice-mestre.workflow.html"
+    },
+    {
+      "type": "architecture",
+      "source": "integrations/claude/sources/nuvem-e-pc.architecture.json",
+      "artifact": "integrations/claude/artifacts/nuvem-e-pc.architecture.html"
+    },
+    {
+      "type": "workflow",
+      "source": "integrations/claude/sources/plugin-regra24.workflow.json",
+      "artifact": "integrations/claude/artifacts/plugin-regra24.workflow.html"
+    },
+    {
+      "type": "architecture",
+      "source": "integrations/claude/sources/repos-ecossistema.architecture.json",
+      "artifact": "integrations/claude/artifacts/repos-ecossistema.architecture.html"
+    },
+    {
+      "type": "architecture",
+      "source": "integrations/claude/sources/site-oficial.architecture.json",
+      "artifact": "integrations/claude/artifacts/site-oficial.architecture.html"
+    }
+  ]
+}

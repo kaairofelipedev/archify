@@ -153,7 +153,7 @@
       "col": 2,
       "type": "database",
       "label": "Leitura",
-      "sublabel": "Notion ou Drive"
+      "sublabel": "hub ou Drive"
     },
     {
       "id": "mapa",
@@ -178,7 +178,7 @@
       "col": 5,
       "type": "database",
       "label": "Registro",
-      "sublabel": "link no Notion"
+      "sublabel": "link no hub"
     },
     {
       "id": "guardian",
@@ -257,7 +257,7 @@
       "items": [
         "Kalainne Central, já com persona v3.1 no app, escolhe um dos 8 donos e não executa o trabalho especializado",
         "Mapa estrutural só segue depois da validação do Archify",
-        "O registro no Notion guarda o link do artefato; o Canvas Central acompanha o pulso"
+        "O hub guarda o link do artefato; o Canvas Central acompanha o pulso"
       ]
     },
     {
@@ -275,7 +275,7 @@
       "items": [
         "Black e ofertas: só bonificação, sem desconto; exceção B2B só com OK escrito do Kairo, caso a caso",
         "Não descreve um runtime já ligado aos Grok Bots e não depende de Hermes, n8n ou WhatsApp automático",
-        "Não substitui o Git na marca e no produto, nem o Notion no PMO"
+        "Não substitui o Git na marca e no produto, nem o hub no PMO e no estado"
       ]
     }
   ]

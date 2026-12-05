@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "40738bf3-1d6c-4e6f-b0a8-e4f8740dcf61",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/tmp/ar/integrations/claude/sources/handoff-memoria.dataflow.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/handoff-memoria.dataflow.html",
+  "specification": {
+    "sha256": "6ff5c67b3f09839d764dbf27cc5277c1df43d77d22ddf5c92f07be0897c1c3d0",
+    "bytes": 4491
+  },
+  "artifact": {
+    "sha256": "2fe9a973d26d9430c1c7617015734ba330f6e36daab4e6b632ec7de3dc1d5dc7",
+    "bytes": 927798
+  }
+}
