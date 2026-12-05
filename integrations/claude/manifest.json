@@ -25,6 +25,11 @@
       "artifact": "integrations/claude/artifacts/entrega.workflow.html"
     },
     {
+      "type": "workflow",
+      "source": "integrations/claude/sources/execucoes-locais.workflow.json",
+      "artifact": "integrations/claude/artifacts/execucoes-locais.workflow.html"
+    },
+    {
       "type": "architecture",
       "source": "integrations/claude/sources/fontes-e-repos.architecture.json",
       "artifact": "integrations/claude/artifacts/fontes-e-repos.architecture.html"

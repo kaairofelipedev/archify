@@ -64,3 +64,11 @@ test('templates exist, stay in Portuguese and keep the safety rules', () => {
   const paths = fs.readFileSync(path.join(dir, 'padrao-de-caminhos.md'), 'utf8');
   for (const needle of ['Backups Unificados', 'Backups - D', 'Regra 17', 'Regra 22', 'Regra 19']) assert.equal(paths.includes(needle), true, needle);
 });
+
+test('local execution map keeps the stop gate and the plugin proof', () => {
+  const local = JSON.parse(read('integrations/claude/sources/execucoes-locais.workflow.json'));
+  const edges = local.edges.map((e) => `${e.from}->${e.to}`);
+  assert.equal(edges.includes('backup->arquivar'), true);
+  assert.equal(edges.includes('backup->parar'), true);
+  assert.equal(edges.includes('arquivar->plugin'), true);
+});
