@@ -27,6 +27,7 @@ Material do Antigravity (agy) e de outras ferramentas externas entra só como re
 | `decisao` | workflow | Técnica executa; negócio e irreversível vão ao Kairo |
 | `plugin-regra24` | workflow | Da skill ao instalador (Regra 24) |
 | `indice-mestre` | workflow | Escrita segura no índice (Regras 18 e 20) |
+| `execucoes-locais` | workflow | Do diagnóstico ao registro no PC: simula primeiro, backup com prova, plugin pela Regra 24 |
 
 Cada mapa tem 2 a 3 visões (`views`) para ler por partes. Quando uma fonte mudar, editar o JSON, rodar `validate` e `deliver`, e conferir o diff do HTML.
 

@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5ef2cbce-3f54-4d7d-bd2e-9eefa0e14739",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/tmp/w/arch/integrations/claude/sources/execucoes-locais.workflow.json",
+  "output": "/tmp/w/arch/integrations/claude/artifacts/execucoes-locais.workflow.html",
+  "specification": {
+    "sha256": "f588d820d732c0122c6018d12cc9e63fef4f3a0cb7a1f1fc089aaa7b8f31acc5",
+    "bytes": 4827
+  },
+  "artifact": {
+    "sha256": "995e4d2887e6359642cce065ac6102e424a8abed7867610b96b1d8e7b7ace488",
+    "bytes": 929848
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Execuções locais no PC: do diagnóstico ao registro",
+    "views": [
+      {
+        "id": "seguro",
+        "label": "Simula primeiro",
+        "focus": [
+          "diag",
+          "backup",
+          "arquivar"
+        ],
+        "note": "Todo script nasce em simulação; só -Apply ou -Executar mexem em algo."
+      },
+      {
+        "id": "entrega",
+        "label": "Plugin e registro",
+        "focus": [
+          "clones",
+          "plugin",
+          "registro"
+        ],
+        "note": "Plugin só vale com instalador, versão, tamanho e SHA-256 (Regra 24); toda tarefa gera linha no log (Regra 16)."
+      },
+      {
+        "id": "parada",
+        "label": "Quando para",
+        "focus": [
+          "backup",
+          "arquivar",
+          "parar"
+        ],
+        "note": "Backup sem prova, hash divergente ou segredo achado: parar e levar ao Kairo."
+      }
+    ],
+    "output": "integrations/claude/artifacts/execucoes-locais.workflow.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "lanes": [
+    {
+      "id": "fluxo",
+      "label": "No PC do Kairo"
+    },
+    {
+      "id": "parada",
+      "label": "Parar",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "a",
+      "label": "Conferir",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "b",
+      "label": "Proteger e arquivar",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "c",
+      "label": "Entregar e registrar",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "diag",
+    "clones",
+    "backup",
+    "arquivar",
+    "plugin",
+    "registro"
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "diag"
+    ],
+    "allowedTerminals": [
+      "registro",
+      "parar"
+    ],
+    "requiredEdges": [
+      {
+        "from": "backup",
+        "to": "arquivar"
+      },
+      {
+        "from": "arquivar",
+        "to": "plugin"
+      }
+    ],
+    "requiredPaths": [
+      {
+        "from": "diag",
+        "to": "registro"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "diag",
+      "lane": "fluxo",
+      "col": 0,
+      "type": "backend",
+      "label": "Diagnóstico",
+      "sublabel": "só leitura"
+    },
+    {
+      "id": "clones",
+      "lane": "fluxo",
+      "col": 1,
+      "type": "backend",
+      "label": "Atualizar clones",
+      "sublabel": "só fast-forward"
+    },
+    {
+      "id": "backup",
+      "lane": "fluxo",
+      "col": 2,
+      "type": "security",
+      "label": "Backup com prova",
+      "sublabel": "hash conferido"
+    },
+    {
+      "id": "arquivar",
+      "lane": "fluxo",
+      "col": 3,
+      "type": "cloud",
+      "label": "Arquivar cópias",
+      "sublabel": "origem intocada"
+    },
+    {
+      "id": "plugin",
+      "lane": "fluxo",
+      "col": 4,
+      "type": "frontend",
+      "label": "Build do plugin",
+      "sublabel": "versão, tamanho, SHA-256"
+    },
+    {
+      "id": "registro",
+      "lane": "fluxo",
+      "col": 5,
+      "type": "external",
+      "label": "Registro",
+      "sublabel": "log e decisões"
+    },
+    {
+      "id": "parar",
+      "lane": "parada",
+      "col": 3,
+      "type": "security",
+      "label": "Parar",
+      "sublabel": "sem prova, sem avanço"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "diag",
+      "to": "clones",
+      "label": "limpo",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "clones",
+      "to": "backup",
+      "label": "ok",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "backup",
+      "to": "arquivar",
+      "label": "hash ok",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "arquivar",
+      "to": "plugin",
+      "label": "simulado e aprovado",
+      "variant": "default"
+    },
+    {
+      "id": "e5",
+      "from": "plugin",
+      "to": "registro",
+      "label": "instalador",
+      "variant": "default"
+    },
+    {
+      "id": "e6",
+      "from": "backup",
+      "to": "parar",
+      "label": "sem prova",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Contrato dos scripts",
+      "items": [
+        "Simulação por padrão; execução só com a chave explícita do script",
+        "Nada é apagado; backup só no Drive e nunca dentro de D:\\Projects",
+        "Pastas de Codex, Cursor, Kimi e Antigravity são só leitura"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Depende das mãos do Kairo",
+      "items": [
+        "Rotação de chaves no console do provedor",
+        "Reinstalar o plugin no Desktop é manual",
+        "Decisões de negócio e irreversíveis ficam com ele"
+      ]
+    }
+  ]
+}
