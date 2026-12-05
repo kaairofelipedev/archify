@@ -1,0 +1,231 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Plugin: da skill ao instalador (Regra 24)",
+    "views": [
+      {
+        "id": "build",
+        "label": "Build",
+        "focus": [
+          "skill",
+          "build",
+          "check"
+        ],
+        "note": "Mexida em skill termina com CHANGELOG no topo e instalador regerado pelo build_plugin.py."
+      },
+      {
+        "id": "entrega",
+        "label": "Entrega",
+        "focus": [
+          "check",
+          "commit",
+          "aviso",
+          "reinstala"
+        ],
+        "note": "Só está entregue com o instalador no commit e o aviso de versão, tamanho e SHA-256."
+      },
+      {
+        "id": "falha",
+        "label": "Quando falha",
+        "focus": [
+          "check",
+          "naoentregue"
+        ],
+        "note": "Na nuvem o check pode falhar só por CRLF no zip; confirmar no PC."
+      }
+    ],
+    "output": "integrations/claude/artifacts/plugin-regra24.workflow.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "lanes": [
+    {
+      "id": "fluxo",
+      "label": "Skill até o Desktop"
+    },
+    {
+      "id": "parada",
+      "label": "Não entregue",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "a",
+      "label": "Fonte",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "b",
+      "label": "Prova",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "c",
+      "label": "Entrega",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "skill",
+    "build",
+    "check",
+    "commit",
+    "aviso",
+    "reinstala"
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "skill"
+    ],
+    "allowedTerminals": [
+      "reinstala",
+      "naoentregue"
+    ],
+    "requiredEdges": [
+      {
+        "from": "build",
+        "to": "check"
+      },
+      {
+        "from": "check",
+        "to": "commit"
+      }
+    ],
+    "requiredPaths": [
+      {
+        "from": "skill",
+        "to": "reinstala"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "skill",
+      "lane": "fluxo",
+      "col": 0,
+      "type": "backend",
+      "label": "Editar skill",
+      "sublabel": "dentro do plugin; CHANGELOG no topo"
+    },
+    {
+      "id": "build",
+      "lane": "fluxo",
+      "col": 1,
+      "type": "backend",
+      "label": "build_plugin.py",
+      "sublabel": "--version e --desc",
+      "tag": "nunca zipar à mão"
+    },
+    {
+      "id": "check",
+      "lane": "fluxo",
+      "col": 2,
+      "type": "security",
+      "label": "Conferir",
+      "sublabel": "versão, card, skills, conteúdo"
+    },
+    {
+      "id": "commit",
+      "lane": "fluxo",
+      "col": 3,
+      "type": "cloud",
+      "label": "Commit",
+      "sublabel": "instalador junto"
+    },
+    {
+      "id": "aviso",
+      "lane": "fluxo",
+      "col": 4,
+      "type": "frontend",
+      "label": "Pronto para instalar",
+      "sublabel": "versão, tamanho, SHA-256"
+    },
+    {
+      "id": "reinstala",
+      "lane": "fluxo",
+      "col": 5,
+      "type": "external",
+      "label": "Kairo",
+      "sublabel": "Remover e Adicionar no Desktop"
+    },
+    {
+      "id": "naoentregue",
+      "lane": "parada",
+      "col": 3,
+      "type": "security",
+      "label": "Não entregue",
+      "sublabel": "sem instalador não vale"
+    }
+  ],
+  "edges": [
+    {
+      "id": "p2",
+      "from": "skill",
+      "to": "build",
+      "label": "versão",
+      "variant": "emphasis"
+    },
+    {
+      "id": "p3",
+      "from": "build",
+      "to": "check",
+      "label": "instalador",
+      "variant": "emphasis"
+    },
+    {
+      "id": "p4",
+      "from": "check",
+      "to": "commit",
+      "label": "ok",
+      "variant": "emphasis"
+    },
+    {
+      "id": "p5",
+      "from": "commit",
+      "to": "aviso",
+      "label": "push",
+      "variant": "default"
+    },
+    {
+      "id": "p6",
+      "from": "aviso",
+      "to": "reinstala",
+      "label": "manual",
+      "variant": "default"
+    },
+    {
+      "id": "p7",
+      "from": "check",
+      "to": "naoentregue",
+      "label": "falhou",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Contrato",
+      "items": [
+        "description de SKILL.md com no máximo 1024 caracteres",
+        "Skill sempre dentro do plugin",
+        "Na nuvem o --check pode falhar só por CRLF no zip: confirmar no PC antes de dizer pronto"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Depende do PC",
+      "items": [
+        "Build final e SHA-256 conferidos no PC",
+        "Reinstalar no Desktop é manual; reiniciar não resolve"
+      ]
+    }
+  ]
+}

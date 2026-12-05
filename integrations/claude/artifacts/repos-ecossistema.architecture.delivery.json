@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "3231d2f5-e3d5-491c-9a2a-88af73f15e6b",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/tmp/ar/integrations/claude/sources/repos-ecossistema.architecture.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/repos-ecossistema.architecture.html",
+  "specification": {
+    "sha256": "525999500a56b1f1a01d196d74b62f53adb82c29081e717c80a4202d670a5ad1",
+    "bytes": 5535
+  },
+  "artifact": {
+    "sha256": "859be1cd71b5ad7ec33521954546d12b45857265ab27fb7f9bd83a9d7d8d4f56",
+    "bytes": 935969
+  }
+}

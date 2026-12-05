@@ -1,0 +1,227 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Imagem e vídeo: do insumo à entrega",
+    "views": [
+      {
+        "id": "insumo",
+        "label": "Insumos",
+        "focus": [
+          "midias",
+          "hierarquia"
+        ],
+        "note": "Foto de produto só de MIDIAS_PRODUTOS; PDF vetorial vence render 3D, que vence foto."
+      },
+      {
+        "id": "prompt",
+        "label": "Prompt",
+        "focus": [
+          "central",
+          "bloco"
+        ],
+        "note": "Todo prompt é um bloco único e autocontido, pela Central de Prompts."
+      },
+      {
+        "id": "gate",
+        "label": "Gate",
+        "focus": [
+          "valida",
+          "kairo"
+        ],
+        "note": "Validador antes de publicar e aprovação do Kairo."
+      }
+    ],
+    "output": "integrations/claude/artifacts/imagem-video.dataflow.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "stages": [
+    {
+      "label": "Insumo"
+    },
+    {
+      "label": "Prompt"
+    },
+    {
+      "label": "Geração"
+    },
+    {
+      "label": "Gate"
+    },
+    {
+      "label": "Entrega"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "midias",
+      "type": "database",
+      "label": "MIDIAS_PRODUTOS",
+      "sublabel": "só no PC",
+      "stage": 0,
+      "row": 0,
+      "tag": "única origem"
+    },
+    {
+      "id": "hierarquia",
+      "type": "security",
+      "label": "Hierarquia",
+      "sublabel": "PDF vetorial, render 3D, foto",
+      "stage": 0,
+      "row": 1,
+      "tag": "foto: estilo e luz"
+    },
+    {
+      "id": "central",
+      "type": "backend",
+      "label": "Central de Prompts",
+      "sublabel": "abrir_gerador.cmd",
+      "stage": 1,
+      "row": 0
+    },
+    {
+      "id": "bloco",
+      "type": "frontend",
+      "label": "Prompt autocontido",
+      "sublabel": "um bloco, copiável",
+      "stage": 1,
+      "row": 1
+    },
+    {
+      "id": "gera",
+      "type": "backend",
+      "label": "Geração",
+      "sublabel": "estúdio visual e gflow",
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "local",
+      "type": "backend",
+      "label": "Motor local",
+      "sublabel": "ComfyUI, sem custo de API",
+      "stage": 2,
+      "row": 1,
+      "tag": "opcional"
+    },
+    {
+      "id": "valida",
+      "type": "security",
+      "label": "Validador",
+      "sublabel": "antes de publicar",
+      "stage": 3,
+      "row": 0,
+      "tag": "exit real"
+    },
+    {
+      "id": "kairo",
+      "type": "external",
+      "label": "Kairo",
+      "sublabel": "aprova arte final",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "saida",
+      "type": "database",
+      "label": "Saída em D:",
+      "sublabel": "output novo, pasta nomeada",
+      "stage": 4,
+      "row": 0
+    }
+  ],
+  "flows": [
+    {
+      "id": "i1",
+      "from": "midias",
+      "to": "hierarquia",
+      "label": "insumo",
+      "classification": "referência",
+      "variant": "emphasis"
+    },
+    {
+      "id": "i2",
+      "from": "hierarquia",
+      "to": "central",
+      "label": "regras",
+      "classification": "insumo",
+      "variant": "default"
+    },
+    {
+      "id": "i3",
+      "from": "central",
+      "to": "bloco",
+      "label": "gera",
+      "classification": "prompt",
+      "variant": "emphasis"
+    },
+    {
+      "id": "i4",
+      "from": "bloco",
+      "to": "gera",
+      "label": "envia",
+      "classification": "nuvem",
+      "variant": "emphasis"
+    },
+    {
+      "id": "i5",
+      "from": "bloco",
+      "to": "local",
+      "label": "envia",
+      "classification": "local",
+      "variant": "dashed"
+    },
+    {
+      "id": "i6",
+      "from": "gera",
+      "to": "valida",
+      "label": "arte",
+      "classification": "candidato",
+      "variant": "emphasis"
+    },
+    {
+      "id": "i7",
+      "from": "local",
+      "to": "valida",
+      "label": "arte",
+      "classification": "candidato",
+      "variant": "default"
+    },
+    {
+      "id": "i8",
+      "from": "valida",
+      "to": "kairo",
+      "label": "exit 0",
+      "classification": "aprovação",
+      "variant": "security"
+    },
+    {
+      "id": "i9",
+      "from": "kairo",
+      "to": "saida",
+      "label": "aprovada",
+      "classification": "entrega",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Travas",
+      "items": [
+        "Imagem estática passa pela Central de Prompts, nunca por file://",
+        "Foto de produto nunca fornece texto de rótulo",
+        "Rótulo vetorial só existe para linhas da Di Fiorena: sinalizar o gap, nunca inventar arquivo"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Sempre",
+      "items": [
+        "Temas Noir, Grafite, Pedra e Ivory; mármore banido",
+        "Nomes travados em forma positiva no prompt, nunca 'não X'"
+      ]
+    }
+  ]
+}

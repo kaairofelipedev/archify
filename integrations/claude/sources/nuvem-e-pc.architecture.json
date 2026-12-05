@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Nuvem × PC: o que cada sessão enxerga",
+    "views": [
+      {
+        "id": "nuvem",
+        "label": "Na nuvem",
+        "focus": [
+          "thread",
+          "clones",
+          "lite",
+          "github"
+        ],
+        "note": "Container com clones git. Só vê o que está no GitHub."
+      },
+      {
+        "id": "pc",
+        "label": "Só no PC",
+        "focus": [
+          "pc",
+          "indice",
+          "drive",
+          "wsl"
+        ],
+        "note": "Disco D:, Drive G:, índice completo, WSL e build final do plugin."
+      },
+      {
+        "id": "ponte",
+        "label": "Ponte",
+        "focus": [
+          "thread",
+          "dispositivo",
+          "pc"
+        ],
+        "note": "Pastas aprovadas no dispositivo ou Remote Control, com aprovação do Kairo."
+      }
+    ],
+    "output": "integrations/claude/artifacts/nuvem-e-pc.architecture.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "components": [
+    {
+      "id": "kairo",
+      "type": "external",
+      "label": "Kairo",
+      "sublabel": "aprova",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "thread",
+      "type": "backend",
+      "label": "Sessão na nuvem",
+      "sublabel": "container efêmero",
+      "pos": [
+        300,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "clones",
+      "type": "database",
+      "label": "Clones git",
+      "sublabel": "repos do projeto",
+      "pos": [
+        560,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "lite",
+      "type": "database",
+      "label": "Índice LITE",
+      "sublabel": "sem uso público",
+      "pos": [
+        560,
+        200
+      ],
+      "tag": "tem preços",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "github",
+      "type": "cloud",
+      "label": "GitHub",
+      "sublabel": "código e PRs",
+      "pos": [
+        820,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "dispositivo",
+      "type": "security",
+      "label": "Pastas aprovadas",
+      "sublabel": "D:\\Projects e Agent Sandboxes",
+      "pos": [
+        560,
+        360
+      ],
+      "tag": "com aprovação",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "pc",
+      "type": "backend",
+      "label": "PC do Kairo",
+      "sublabel": "D:, Drive G:, WSL",
+      "pos": [
+        820,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "indice",
+      "type": "database",
+      "label": "Índice completo",
+      "sublabel": "só no PC",
+      "pos": [
+        820,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "drive",
+      "type": "cloud",
+      "label": "Drive",
+      "sublabel": "espelho e backups",
+      "pos": [
+        300,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Nuvem",
+      "wraps": [
+        "clones",
+        "lite"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "PC",
+      "wraps": [
+        "indice",
+        "pc"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "n1",
+      "from": "kairo",
+      "to": "thread",
+      "label": "pedido",
+      "variant": "emphasis"
+    },
+    {
+      "id": "n2",
+      "from": "thread",
+      "to": "clones",
+      "label": "lê e edita",
+      "variant": "default",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "n3",
+      "from": "thread",
+      "to": "lite",
+      "label": "consulta",
+      "variant": "default"
+    },
+    {
+      "id": "n4",
+      "from": "clones",
+      "to": "github",
+      "label": "push e PR",
+      "variant": "emphasis"
+    },
+    {
+      "id": "n5",
+      "from": "thread",
+      "to": "dispositivo",
+      "label": "quando preciso",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "n6",
+      "from": "dispositivo",
+      "to": "pc",
+      "label": "acesso",
+      "variant": "security"
+    },
+    {
+      "id": "n7",
+      "from": "pc",
+      "to": "indice",
+      "label": "fonte completa",
+      "variant": "default",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "n8",
+      "from": "pc",
+      "to": "drive",
+      "label": "backup e espelho",
+      "variant": "dashed",
+      "fromSide": "left",
+      "toSide": "right"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Regra de ouro",
+      "items": [
+        "Antes de afirmar sobre SKU, foto, rótulo ou preço, dizer de qual fonte veio",
+        "Fonte só no PC: usar a ferramenta do dispositivo ou marcar [A CONFIRMAR NO PC]",
+        "Nunca inventar arquivo, caminho ou dado"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Cuidados",
+      "items": [
+        "Segredos e mídia pesada ficam no PC ou no Drive",
+        "Preço do LITE nunca vai para material público",
+        "Trabalho local não enviado não aparece na nuvem"
+      ]
+    }
+  ]
+}

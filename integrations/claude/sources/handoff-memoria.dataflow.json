@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Handoff e memória entre sessões",
+    "views": [
+      {
+        "id": "registro",
+        "label": "Durante a sessão",
+        "focus": [
+          "sessao",
+          "checklist",
+          "gate"
+        ],
+        "note": "Progresso na checklist; só o que um thread novo teria de perguntar vai para memória."
+      },
+      {
+        "id": "persistencia",
+        "label": "Onde fica",
+        "focus": [
+          "memoria",
+          "arquivos",
+          "log"
+        ],
+        "note": "Memória do projeto, arquivos em subpasta e a linha do log pronta para o PC."
+      },
+      {
+        "id": "retomada",
+        "label": "Retomada",
+        "focus": [
+          "handoff",
+          "proximo"
+        ],
+        "note": "1 fase = 1 sessão: handoff enxuto para o próximo thread."
+      }
+    ],
+    "output": "integrations/claude/artifacts/handoff-memoria.dataflow.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "stages": [
+    {
+      "label": "Sessão"
+    },
+    {
+      "label": "Gate"
+    },
+    {
+      "label": "Persistência"
+    },
+    {
+      "label": "Retomada"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "sessao",
+      "type": "backend",
+      "label": "Sessão",
+      "sublabel": "thread do Claude",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "checklist",
+      "type": "frontend",
+      "label": "Checklist",
+      "sublabel": "progresso visível",
+      "stage": 0,
+      "row": 0
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Gate de memória",
+      "sublabel": "sem segredo nem valor interno",
+      "stage": 1,
+      "row": 1,
+      "tag": "filtra"
+    },
+    {
+      "id": "memoria",
+      "type": "database",
+      "label": "Memória do projeto",
+      "sublabel": "um fato por arquivo",
+      "stage": 2,
+      "row": 0
+    },
+    {
+      "id": "arquivos",
+      "type": "database",
+      "label": "Arquivos do projeto",
+      "sublabel": "em subpasta, anexados",
+      "stage": 2,
+      "row": 1
+    },
+    {
+      "id": "log",
+      "type": "database",
+      "label": "Linha do log",
+      "sublabel": "pronta no handoff, Regra 16",
+      "stage": 2,
+      "row": 2,
+      "tag": "roda no PC"
+    },
+    {
+      "id": "handoff",
+      "type": "frontend",
+      "label": "Handoff",
+      "sublabel": "fecha a fase",
+      "stage": 3,
+      "row": 1
+    },
+    {
+      "id": "proximo",
+      "type": "backend",
+      "label": "Próximo thread",
+      "sublabel": "sem repetir contexto",
+      "stage": 3,
+      "row": 0
+    }
+  ],
+  "flows": [
+    {
+      "id": "h1",
+      "from": "sessao",
+      "to": "checklist",
+      "label": "progresso",
+      "classification": "estado",
+      "variant": "default"
+    },
+    {
+      "id": "h2",
+      "from": "sessao",
+      "to": "gate",
+      "label": "candidato",
+      "classification": "fato",
+      "variant": "emphasis"
+    },
+    {
+      "id": "h3",
+      "from": "gate",
+      "to": "memoria",
+      "label": "decisão ou restrição",
+      "classification": "persistente",
+      "variant": "emphasis"
+    },
+    {
+      "id": "h4",
+      "from": "gate",
+      "to": "arquivos",
+      "label": "entregável",
+      "classification": "reabrível",
+      "variant": "default"
+    },
+    {
+      "id": "h5",
+      "from": "gate",
+      "to": "log",
+      "label": "registro",
+      "classification": "Regra 16",
+      "variant": "dashed"
+    },
+    {
+      "id": "h6",
+      "from": "arquivos",
+      "to": "handoff",
+      "label": "evidência",
+      "classification": "hash e PR",
+      "variant": "default"
+    },
+    {
+      "id": "h7",
+      "from": "memoria",
+      "to": "proximo",
+      "label": "contexto",
+      "classification": "leitura",
+      "variant": "default"
+    },
+    {
+      "id": "h8",
+      "from": "handoff",
+      "to": "proximo",
+      "label": "continua",
+      "classification": "fase seguinte",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "O que vira memória",
+      "items": [
+        "Decisão, restrição ou estado que não está no repo",
+        "Procurar arquivo existente e atualizar antes de criar",
+        "Nada que o repo ou o CLAUDE.md já diga"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Nunca em memória",
+      "items": [
+        "Segredo, token, chave",
+        "Preço ou valor interno",
+        "Dado pessoal"
+      ]
+    }
+  ]
+}

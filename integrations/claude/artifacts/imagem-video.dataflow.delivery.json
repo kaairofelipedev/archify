@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "56a88230-7765-470d-b43d-f9d140491871",
+  "status": "current",
+  "command": "deliver",
+  "type": "dataflow",
+  "input": "/tmp/ar/integrations/claude/sources/imagem-video.dataflow.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/imagem-video.dataflow.html",
+  "specification": {
+    "sha256": "6bb7a381a1b90a86e15d4d5bda87c45717f37b68f5da1bcbdebd1c7c14a51e47",
+    "bytes": 4848
+  },
+  "artifact": {
+    "sha256": "a32d5b2cab2c7ccf187729519464b901542fe9c3779b2ed0187568da032efe01",
+    "bytes": 930524
+  }
+}

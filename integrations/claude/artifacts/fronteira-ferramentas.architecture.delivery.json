@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "68ebc742-b6c0-4427-b0c8-6e951566a8ff",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/tmp/ar/integrations/claude/sources/fronteira-ferramentas.architecture.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/fronteira-ferramentas.architecture.html",
+  "specification": {
+    "sha256": "0697f44edf92c808a6e91f1985b2e59cab50e97163b2ba2c691d3cc7d261034a",
+    "bytes": 5056
+  },
+  "artifact": {
+    "sha256": "76b45aae0d2c4a351342037b640199e1fa75594ea185d619ce22cc81a183d314",
+    "bytes": 934516
+  }
+}

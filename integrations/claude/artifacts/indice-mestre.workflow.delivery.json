@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "5b2f578c-922d-4d49-8204-d563e24a5812",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/tmp/ar/integrations/claude/sources/indice-mestre.workflow.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/indice-mestre.workflow.html",
+  "specification": {
+    "sha256": "512e57688841f91f44c3c7b263eeca99d26cd8994e3ec026c71ce2f362f4526b",
+    "bytes": 4300
+  },
+  "artifact": {
+    "sha256": "969ef361aae30aea5c8583e8a828a4e4bffa3262646f4df24de81422cb95b952",
+    "bytes": 929038
+  }
+}

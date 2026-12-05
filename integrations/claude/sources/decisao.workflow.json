@@ -1,0 +1,239 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Como o Claude decide",
+    "views": [
+      {
+        "id": "triagem",
+        "label": "Triagem",
+        "focus": [
+          "achado",
+          "classe",
+          "tecnica",
+          "negocio",
+          "irrev"
+        ],
+        "note": "Cada achado cai em uma classe: técnica, negócio ou irreversível."
+      },
+      {
+        "id": "saida",
+        "label": "Saídas",
+        "focus": [
+          "tecnica",
+          "conta",
+          "negocio",
+          "pedido",
+          "irrev",
+          "pausa"
+        ],
+        "note": "Técnica executa e conta. Negócio e irreversível viram um único pedido ao Kairo."
+      }
+    ],
+    "output": "integrations/claude/artifacts/decisao.workflow.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "lanes": [
+    {
+      "id": "fluxo",
+      "label": "Triagem"
+    },
+    {
+      "id": "parada",
+      "label": "Leva ao Kairo",
+      "variant": "exception"
+    },
+    {
+      "id": "irrev",
+      "label": "Irreversível",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "a",
+      "label": "Entrada",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "b",
+      "label": "Saída",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    }
+  ],
+  "mainPath": [
+    "achado",
+    "classe",
+    "tecnica",
+    "conta"
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "achado"
+    ],
+    "allowedTerminals": [
+      "conta",
+      "pedido",
+      "pausa"
+    ],
+    "requiredEdges": [
+      {
+        "from": "achado",
+        "to": "classe"
+      },
+      {
+        "from": "classe",
+        "to": "tecnica"
+      }
+    ],
+    "requiredPaths": [
+      {
+        "from": "achado",
+        "to": "conta"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "achado",
+      "lane": "fluxo",
+      "col": 0,
+      "type": "external",
+      "label": "Achado ou pedido",
+      "sublabel": "em qualquer repo"
+    },
+    {
+      "id": "classe",
+      "lane": "fluxo",
+      "col": 1,
+      "type": "backend",
+      "label": "Classificar",
+      "sublabel": "técnica, negócio ou irreversível"
+    },
+    {
+      "id": "tecnica",
+      "lane": "fluxo",
+      "col": 2,
+      "type": "backend",
+      "label": "Técnica",
+      "sublabel": "bug, patch com backup, teste"
+    },
+    {
+      "id": "conta",
+      "lane": "fluxo",
+      "col": 3,
+      "type": "frontend",
+      "label": "Executar e contar",
+      "sublabel": "com evidência"
+    },
+    {
+      "id": "negocio",
+      "lane": "parada",
+      "col": 2,
+      "type": "security",
+      "label": "Negócio",
+      "sublabel": "nome, claim, preço, acervo"
+    },
+    {
+      "id": "pedido",
+      "lane": "parada",
+      "col": 3,
+      "type": "external",
+      "label": "Pedido ao Kairo",
+      "sublabel": "um só, com recomendação"
+    },
+    {
+      "id": "irrev",
+      "lane": "irrev",
+      "col": 1,
+      "type": "security",
+      "label": "Irreversível",
+      "sublabel": "apagar, mergear, produção, chave"
+    },
+    {
+      "id": "pausa",
+      "lane": "irrev",
+      "col": 2,
+      "type": "security",
+      "label": "Pausa",
+      "sublabel": "sem o OK não segue"
+    }
+  ],
+  "edges": [
+    {
+      "id": "d1",
+      "from": "achado",
+      "to": "classe",
+      "label": "triagem",
+      "variant": "emphasis"
+    },
+    {
+      "id": "d2",
+      "from": "classe",
+      "to": "tecnica",
+      "label": "técnica",
+      "variant": "emphasis"
+    },
+    {
+      "id": "d3",
+      "from": "tecnica",
+      "to": "conta",
+      "label": "executa",
+      "variant": "emphasis"
+    },
+    {
+      "id": "d4",
+      "from": "classe",
+      "to": "negocio",
+      "label": "negócio",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "d5",
+      "from": "negocio",
+      "to": "pedido",
+      "label": "recomendação",
+      "variant": "security"
+    },
+    {
+      "id": "d6",
+      "from": "classe",
+      "to": "irrev",
+      "label": "irreversível",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "d7",
+      "from": "irrev",
+      "to": "pausa",
+      "label": "parar",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Princípios",
+      "items": [
+        "Recomendação clara com justificativa curta, sem listar opções que não vai seguir",
+        "Não declarar fix resolvido para o negócio sem confirmação visual ou funcional do Kairo",
+        "1 fase = 1 sessão: ao fechar, handoff"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Sempre para",
+      "items": [
+        "Rotacionar chave, apagar, mergear, mexer em produção",
+        "Nome de linha, claim, ativo, preço, qual site é canônico",
+        "Dado não confirmado vira [A CONFIRMAR]"
+      ]
+    }
+  ]
+}

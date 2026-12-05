@@ -1,0 +1,285 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Repositórios por papel",
+    "views": [
+      {
+        "id": "nucleo",
+        "label": "Núcleo",
+        "focus": [
+          "hub",
+          "plugin",
+          "sites",
+          "qa"
+        ],
+        "note": "Hub é a fonte operacional; o master mora no repo do site oficial."
+      },
+      {
+        "id": "agentes",
+        "label": "Agentes e governança",
+        "focus": [
+          "orch",
+          "plataforma",
+          "hub"
+        ],
+        "note": "Orquestrador e plataforma cuidam de governança e control plane."
+      },
+      {
+        "id": "conteudo",
+        "label": "Conteúdo e imagem",
+        "focus": [
+          "estudio",
+          "imagegen",
+          "nlm",
+          "hub"
+        ],
+        "note": "Imagem, vídeo, prompts e NotebookLM partem dos dados do hub."
+      }
+    ],
+    "output": "integrations/claude/artifacts/repos-ecossistema.architecture.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "components": [
+    {
+      "id": "hub",
+      "type": "backend",
+      "label": "central-kalainne-hub",
+      "sublabel": "índice, geradores, validador",
+      "pos": [
+        300,
+        200
+      ],
+      "tag": "fonte operacional",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "plugin",
+      "type": "backend",
+      "label": "kalainne-plugin",
+      "sublabel": "skills e instalador",
+      "pos": [
+        300,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "sites",
+      "type": "frontend",
+      "label": "kalainne-professional-sites",
+      "sublabel": "site oficial e master",
+      "pos": [
+        560,
+        40
+      ],
+      "tag": "master aqui",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "legado",
+      "type": "frontend",
+      "label": "site-kalainne",
+      "sublabel": "histórico e ponteiro",
+      "pos": [
+        820,
+        40
+      ],
+      "tag": "sem feature nova",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "qa",
+      "type": "security",
+      "label": "kalainne-qa-factory",
+      "sublabel": "QA do site",
+      "pos": [
+        820,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "estudio",
+      "type": "backend",
+      "label": "kalainne-estudio-visual",
+      "sublabel": "imagem e vídeo",
+      "pos": [
+        40,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "imagegen",
+      "type": "backend",
+      "label": "kalainne-image-gen",
+      "sublabel": "Central de Prompts",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "nlm",
+      "type": "backend",
+      "label": "notebooklm-automation",
+      "sublabel": "pipeline NotebookLM",
+      "pos": [
+        40,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "orch",
+      "type": "backend",
+      "label": "Kalainne-AI-Orchestrator",
+      "sublabel": "governança de agentes",
+      "pos": [
+        300,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "plataforma",
+      "type": "cloud",
+      "label": "kalainne-ai-platform",
+      "sublabel": "control plane",
+      "pos": [
+        560,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "apoio",
+      "type": "database",
+      "label": "Apoio",
+      "sublabel": "obsidian, engram, toolchain",
+      "pos": [
+        820,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Conteúdo e imagem",
+      "wraps": [
+        "estudio",
+        "imagegen",
+        "nlm"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "r1",
+      "from": "hub",
+      "to": "plugin",
+      "label": "índice e regras",
+      "variant": "emphasis",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "r2",
+      "from": "sites",
+      "to": "hub",
+      "label": "master vale sobre o hub",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "r3",
+      "from": "qa",
+      "to": "sites",
+      "label": "testa",
+      "variant": "security",
+      "fromSide": "top",
+      "toSide": "bottom"
+    },
+    {
+      "id": "r4",
+      "from": "imagegen",
+      "to": "hub",
+      "label": "dados",
+      "variant": "default",
+      "fromSide": "right",
+      "toSide": "left"
+    },
+    {
+      "id": "r5",
+      "from": "orch",
+      "to": "plataforma",
+      "label": "governança",
+      "variant": "default"
+    },
+    {
+      "id": "r6",
+      "from": "legado",
+      "to": "sites",
+      "label": "substituído",
+      "variant": "dashed"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Antes de mexer",
+      "items": [
+        "Cada repo tem CLAUDE.md próprio: ler primeiro",
+        "Em conflito entre repos vale o master e, depois, o hub",
+        "Todo repo git tem .gitattributes com LF (faltam em obsidian e local-agent-toolchain: corrigir só com OK)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Fora do mapa por decisão",
+      "items": [
+        "Repos de Codex, Cursor, Kimi e Antigravity: só leitura",
+        "Fork público de terceiro: manter, sem custo"
+      ]
+    }
+  ]
+}

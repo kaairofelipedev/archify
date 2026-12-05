@@ -9,25 +9,48 @@ const repoRoot = path.resolve(here, '..', '..', '..');
 const read = (p) => fs.readFileSync(path.join(repoRoot, p), 'utf8');
 const manifest = JSON.parse(read('integrations/claude/manifest.json'));
 
-test('manifest points to existing sources and artifacts', () => {
+test('manifest lists every source and each artifact exists', () => {
   assert.equal(manifest.quality_profile, 'showcase');
+  const onDisk = fs.readdirSync(path.join(repoRoot, 'integrations/claude/sources')).filter((f) => f.endsWith('.json')).sort();
+  const listed = manifest.maps.map((m) => path.basename(m.source)).sort();
+  assert.deepEqual(listed, onDisk);
   for (const map of manifest.maps) {
-    assert.equal(fs.existsSync(path.join(repoRoot, map.source)), true, map.source);
     assert.equal(fs.existsSync(path.join(repoRoot, map.artifact)), true, map.artifact);
+    const src = JSON.parse(read(map.source));
+    assert.equal(src.diagram_type, map.type, map.source);
+    assert.equal(src.meta.quality_profile, 'showcase', map.source);
+    assert.equal(src.meta.output, map.artifact, map.source);
+    assert.ok(src.meta.views.length >= 2, `${map.source} needs views`);
   }
 });
 
-test('maps keep the forbidden terms and volatile data out', () => {
-  const forbidden = /notion|nuvemshop|@gmail|\.env\b.*token|R\$\s?\d/i;
+test('maps keep forbidden terms, prices and account data out', () => {
+  const forbidden = /notion|nuvemshop|@gmail|desconto|astroquat|R\$\s?\d/i;
   for (const map of manifest.maps) {
-    const text = read(map.source).replace(/sem \.env, chaves/g, '');
-    assert.equal(forbidden.test(text), false, `${map.source} has a forbidden term`);
+    assert.equal(forbidden.test(read(map.source)), false, `${map.source} has a forbidden term`);
   }
 });
 
-test('backup rules stay in the storage map', () => {
+test('storage map keeps the backup rules', () => {
   const text = read('integrations/claude/sources/armazenamento.dataflow.json');
   for (const needle of ['Backups Unificados', 'Backups - D', 'Nada é apagado', 'nunca dentro de D:\\\\Projects']) {
     assert.equal(text.includes(needle), true, needle);
   }
+});
+
+test('boundary and delivery maps keep their gates', () => {
+  const boundary = read('integrations/claude/sources/fronteira-ferramentas.architecture.json');
+  assert.equal(boundary.includes('Regra 19'), true);
+  const delivery = JSON.parse(read('integrations/claude/sources/entrega.workflow.json'));
+  const edges = delivery.edges.map((e) => `${e.from}->${e.to}`);
+  assert.equal(edges.includes('validar->pr'), true);
+  assert.equal(edges.includes('validar->critico'), true);
+  const plugin = JSON.parse(read('integrations/claude/sources/plugin-regra24.workflow.json'));
+  assert.equal(plugin.edges.some((e) => e.from === 'check' && e.to === 'naoentregue'), true);
+});
+
+test('site map leaves the shop open and bans deploy from copies', () => {
+  const site = read('integrations/claude/sources/site-oficial.architecture.json');
+  assert.equal(site.includes('[A CONFIRMAR]'), true);
+  assert.equal(site.includes('nunca origem'), true);
 });

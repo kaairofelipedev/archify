@@ -11,13 +11,26 @@ Material do Antigravity (agy) e de outras ferramentas externas entra só como re
 - **Sem dado volátil:** nenhuma contagem, versão, preço ou identificador de conta nos mapas (Regra G4). O número vive na fonte.
 - **Travas:** nada apagado; backup só no Drive e nunca dentro de `D:\Projects`; pastas de ferramenta externa só leitura; dado não confirmado vira `[A CONFIRMAR]`. Notion e Nuvemshop não entram.
 
-## Mapas desta etapa
-| Mapa | Fonte | Responde |
+## Mapas
+| Mapa | Tipo | Responde |
 |---|---|---|
-| Fontes de verdade e repos | `sources/fontes-e-repos.architecture.json` | Quem vale em conflito, qual repo faz o quê, onde ficam os gates |
-| Armazenamento e backup | `sources/armazenamento.dataflow.json` | Onde o trabalho vive e para onde vai cada backup (Regras 17, 22, 23) |
+| `fontes-e-repos` | architecture | Quem vale em conflito, onde ficam os gates |
+| `repos-ecossistema` | architecture | Papel de cada repo e como se relacionam |
+| `nuvem-e-pc` | architecture | O que a sessão na nuvem vê e o que só existe no PC |
+| `fronteira-ferramentas` | architecture | Regra 19: ferramentas externas só leitura, insumo por cópia |
+| `site-oficial` | architecture | Stack do site e travas de publicação |
+| `automacao-integracoes` | architecture | n8n, canais, cobrança e limites comerciais |
+| `armazenamento` | dataflow | Onde o trabalho vive e para onde vai cada backup (Regras 17, 22, 23) |
+| `handoff-memoria` | dataflow | O que vira memória, arquivo, log e handoff |
+| `imagem-video` | dataflow | Insumo, prompt, geração, gate e entrega de arte |
+| `entrega` | workflow | Do pedido ao PR em rascunho |
+| `decisao` | workflow | Técnica executa; negócio e irreversível vão ao Kairo |
+| `plugin-regra24` | workflow | Da skill ao instalador (Regra 24) |
+| `indice-mestre` | workflow | Escrita segura no índice (Regras 18 e 20) |
 
-Próximas etapas (uma por vez, cada uma em PR próprio): fluxo de entrega (validador, PR, plugin pela Regra 24) e fronteira das ferramentas externas; depois modelos de handoff e automações.
+Cada mapa tem 2 a 3 visões (`views`) para ler por partes. Quando uma fonte mudar, editar o JSON, rodar `validate` e `deliver`, e conferir o diff do HTML.
+
+Pendências que dependem do PC ou do Kairo ficam marcadas `[A CONFIRMAR]` dentro dos mapas.
 
 ## Comandos
 ```bash

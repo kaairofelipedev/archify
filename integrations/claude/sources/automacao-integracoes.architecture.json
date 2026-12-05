@@ -1,0 +1,264 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Automação e integrações",
+    "views": [
+      {
+        "id": "fluxo",
+        "label": "Fluxo base",
+        "focus": [
+          "n8n",
+          "wpp",
+          "asaas",
+          "kairo"
+        ],
+        "note": "n8n self-hosted em WSL coordena as integrações. Mensagem externa e gasto esperam aprovação."
+      },
+      {
+        "id": "agentes",
+        "label": "Agentes",
+        "focus": [
+          "hermes",
+          "openclaw",
+          "n8n"
+        ],
+        "note": "Hermes e OpenClaw operam sobre o n8n e o comercial; estado de cada um a confirmar."
+      },
+      {
+        "id": "limite",
+        "label": "Limites",
+        "focus": [
+          "erp",
+          "kairo"
+        ],
+        "note": "O ERP não tem API pública; B2B e B2C nunca se misturam."
+      }
+    ],
+    "output": "integrations/claude/artifacts/automacao-integracoes.architecture.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "components": [
+    {
+      "id": "kairo",
+      "type": "external",
+      "label": "Kairo",
+      "sublabel": "aprova envio e gasto",
+      "pos": [
+        40,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "n8n",
+      "type": "backend",
+      "label": "n8n",
+      "sublabel": "WSL, self-hosted",
+      "pos": [
+        300,
+        200
+      ],
+      "tag": "checar uso concorrente",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "wpp",
+      "type": "external",
+      "label": "WhatsApp Business Cloud",
+      "sublabel": "canal de mensagem",
+      "pos": [
+        560,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "asaas",
+      "type": "external",
+      "label": "Asaas",
+      "sublabel": "cobrança",
+      "pos": [
+        560,
+        200
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "meta",
+      "type": "external",
+      "label": "Meta",
+      "sublabel": "anúncios e conteúdo",
+      "pos": [
+        560,
+        360
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "klaviyo",
+      "type": "external",
+      "label": "Klaviyo",
+      "sublabel": "e-mail",
+      "pos": [
+        820,
+        40
+      ],
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "hermes",
+      "type": "backend",
+      "label": "Hermes",
+      "sublabel": "WhatsApp e n8n",
+      "pos": [
+        300,
+        40
+      ],
+      "tag": "[A CONFIRMAR]",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "openclaw",
+      "type": "backend",
+      "label": "OpenClaw",
+      "sublabel": "inteligência comercial",
+      "pos": [
+        300,
+        360
+      ],
+      "tag": "[A CONFIRMAR]",
+      "size": [
+        190,
+        72
+      ]
+    },
+    {
+      "id": "erp",
+      "type": "database",
+      "label": "ERP Jamsoft",
+      "sublabel": "vendas reais, sem API",
+      "pos": [
+        820,
+        360
+      ],
+      "tag": "só leitura manual",
+      "size": [
+        190,
+        72
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Canais e cobrança",
+      "wraps": [
+        "wpp",
+        "asaas",
+        "klaviyo"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "a1",
+      "from": "kairo",
+      "to": "n8n",
+      "label": "aprova",
+      "variant": "security"
+    },
+    {
+      "id": "a2",
+      "from": "n8n",
+      "to": "wpp",
+      "label": "mensagem",
+      "variant": "default",
+      "fromSide": "top",
+      "toSide": "left"
+    },
+    {
+      "id": "a3",
+      "from": "n8n",
+      "to": "asaas",
+      "label": "cobrança",
+      "variant": "default"
+    },
+    {
+      "id": "a4",
+      "from": "n8n",
+      "to": "meta",
+      "label": "dados",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "a5",
+      "from": "wpp",
+      "to": "klaviyo",
+      "label": "segmentos",
+      "variant": "dashed"
+    },
+    {
+      "id": "a6",
+      "from": "hermes",
+      "to": "n8n",
+      "label": "gatilhos",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "a7",
+      "from": "openclaw",
+      "to": "n8n",
+      "label": "insumos",
+      "variant": "dashed",
+      "fromSide": "top",
+      "toSide": "bottom"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Contrato",
+      "items": [
+        "Conferir uso concorrente do n8n antes de mexer",
+        "Task Scheduler: wrapper .bat, sem aspas aninhadas",
+        "Processo longo no Windows: Win32_Process Create, não Start-Process"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Trava comercial",
+      "items": [
+        "Sempre bonificação; ROI = aplicações × valor cobrado pela profissional",
+        "Programa de parceria em estruturação: nada sai como oferta pronta sem OK do Kairo",
+        "B2B e B2C nunca se misturam"
+      ]
+    }
+  ]
+}

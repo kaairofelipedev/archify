@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "6c9a33f0-f40d-44e9-816e-0c40db6156c1",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/tmp/ar/integrations/claude/sources/nuvem-e-pc.architecture.json",
+  "output": "/tmp/ar/integrations/claude/artifacts/nuvem-e-pc.architecture.html",
+  "specification": {
+    "sha256": "40e912bab7c07f2c88582bc5a2c7b074ff240842e1f3adf635d8a77b98fb1f71",
+    "bytes": 5293
+  },
+  "artifact": {
+    "sha256": "958c3dfd9967c1bd5e097388de223280b2aecb4975b3cfbd0d225c5c9a4f4c35",
+    "bytes": 936109
+  }
+}

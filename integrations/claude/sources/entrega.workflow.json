@@ -1,0 +1,248 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Entrega do Claude: do pedido ao PR",
+    "views": [
+      {
+        "id": "feliz",
+        "label": "Caminho até o PR",
+        "focus": [
+          "pedido",
+          "ler",
+          "fazer",
+          "validar",
+          "pr"
+        ],
+        "note": "Ler a fonte, fazer a edição cirúrgica, validar, abrir PR em rascunho e esperar o CI."
+      },
+      {
+        "id": "paradas",
+        "label": "Onde para",
+        "focus": [
+          "fazer",
+          "negocio",
+          "validar",
+          "critico",
+          "kairo"
+        ],
+        "note": "Decisão de negócio e exit 1 do validador param o fluxo. Merge só com pedido do Kairo."
+      }
+    ],
+    "output": "integrations/claude/artifacts/entrega.workflow.html",
+    "quality_profile": "showcase",
+    "animation": "trace"
+  },
+  "lanes": [
+    {
+      "id": "fluxo",
+      "label": "Pedido até o PR"
+    },
+    {
+      "id": "parada",
+      "label": "Paradas",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "entrada",
+      "label": "Entrada",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "obra",
+      "label": "Trabalho",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "saida",
+      "label": "Entrega",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "pedido",
+    "ler",
+    "fazer",
+    "validar",
+    "pr",
+    "kairo"
+  ],
+  "semanticChecks": {
+    "allowedRoots": [
+      "pedido"
+    ],
+    "allowedTerminals": [
+      "kairo",
+      "negocio",
+      "critico"
+    ],
+    "requiredEdges": [
+      {
+        "from": "ler",
+        "to": "fazer"
+      },
+      {
+        "from": "fazer",
+        "to": "validar"
+      },
+      {
+        "from": "validar",
+        "to": "pr"
+      }
+    ],
+    "requiredPaths": [
+      {
+        "from": "pedido",
+        "to": "kairo"
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "pedido",
+      "lane": "fluxo",
+      "col": 0,
+      "type": "external",
+      "label": "Pedido",
+      "sublabel": "Kairo"
+    },
+    {
+      "id": "ler",
+      "lane": "fluxo",
+      "col": 1,
+      "type": "database",
+      "label": "Ler a fonte",
+      "sublabel": "CLAUDE.md do repo e master"
+    },
+    {
+      "id": "fazer",
+      "lane": "fluxo",
+      "col": 2,
+      "type": "backend",
+      "label": "Edição cirúrgica",
+      "sublabel": "branch claude/ do ambiente"
+    },
+    {
+      "id": "validar",
+      "lane": "fluxo",
+      "col": 3,
+      "type": "security",
+      "label": "Validar",
+      "sublabel": "validador e testes",
+      "tag": "exit real"
+    },
+    {
+      "id": "pr",
+      "lane": "fluxo",
+      "col": 4,
+      "type": "cloud",
+      "label": "PR em rascunho",
+      "sublabel": "com atribuição e CI verde"
+    },
+    {
+      "id": "kairo",
+      "lane": "fluxo",
+      "col": 5,
+      "type": "external",
+      "label": "Kairo",
+      "sublabel": "merge só se pedir"
+    },
+    {
+      "id": "negocio",
+      "lane": "parada",
+      "col": 2,
+      "type": "security",
+      "label": "Decisão de negócio",
+      "sublabel": "um pedido com recomendação"
+    },
+    {
+      "id": "critico",
+      "lane": "parada",
+      "col": 3,
+      "type": "security",
+      "label": "Crítico",
+      "sublabel": "exit 1 bloqueia"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "from": "pedido",
+      "to": "ler",
+      "label": "contexto",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e2",
+      "from": "ler",
+      "to": "fazer",
+      "label": "fonte",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e3",
+      "from": "fazer",
+      "to": "validar",
+      "label": "artefato",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e4",
+      "from": "validar",
+      "to": "pr",
+      "label": "exit 0 ou 2 justificado",
+      "variant": "emphasis"
+    },
+    {
+      "id": "e6",
+      "from": "pr",
+      "to": "kairo",
+      "label": "revisão",
+      "variant": "default"
+    },
+    {
+      "id": "e7",
+      "from": "fazer",
+      "to": "negocio",
+      "label": "nome, claim, preço",
+      "variant": "security",
+      "role": "branch"
+    },
+    {
+      "id": "e8",
+      "from": "validar",
+      "to": "critico",
+      "label": "exit 1",
+      "variant": "security",
+      "role": "error"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Regras de entrega",
+      "items": [
+        "Edição cirúrgica; reescrever só se o arquivo não existe, muda mais de 60% ou está corrompido",
+        "Validador relatado com o exit code real; nunca declarar limpo sem rodar",
+        "Reexecutar só o que falhou",
+        "Nunca merge, force-push, apagar branch ou tocar produção sem pedido"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Decisão técnica × de negócio",
+      "items": [
+        "Técnica (bug, patch com backup, teste): executa e conta",
+        "Negócio (nome de linha, claim, arte, preço, estrutura do acervo): para e leva ao Kairo",
+        "Achado fora do escopo vira pendência separada"
+      ]
+    }
+  ]
+}
