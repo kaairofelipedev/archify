@@ -2,7 +2,7 @@
 
 Archify entra na Kalainne como o compilador de mapas verificados. O modelo propõe a forma do sistema; o CLI só entrega o HTML quando o JSON passa no schema e nas nove checagens `showcase`. Cursor local e Cursor Cloud usam o mesmo contrato e o mesmo arquivo.
 
-Este diretório é a integração do fork `kaairofelipedev/archify`. Ele não substitui o [Hub Estratégico](https://app.notion.com/p/3398ee796579800b8d2ff8733d60cd58), a [Central de Marca](https://app.notion.com/p/3748ee79657981258597c705bda3c455), o [PMO Executivo](https://app.notion.com/p/3468ee79657981908fd1e0f7cb759bc3) nem o SOP no Drive empresa.
+Este diretório é a integração do fork `kaairofelipedev/archify`. Ele não substitui o master de marca, o painel de estado do hub (`RADAR_ATUAL` e `DECISOES_ABERTAS`) nem o SOP no Drive empresa. O Notion foi descontinuado: os links dele abaixo são histórico, não fonte.
 
 A leitura desta versão é de 30/11/2026 (BRT). Os três JSON desta pasta já descrevem o estado de hoje. Os HTML em `artifacts/` só devem ser trocados depois de `validate` e `deliver` no PR. Nada nesta pasta autoriza merge, deploy ou publicação.
 
@@ -10,9 +10,9 @@ A leitura desta versão é de 30/11/2026 (BRT). Os três JSON desta pasta já de
 
 | Camada | Dono | O que guarda |
 |---|---|---|
-| PMO | Notion | precedência para execução, cronograma e PMO Executivo |
+| PMO e estado | Hub | precedência para execução, cronograma e estado (`RADAR_ATUAL` e `DECISOES_ABERTAS`) |
 | Marca e produto | Git | precedência para marca e produto |
-| Operação complementar | Notion | Hub Estratégico, CRM, FAQ Care, Registro de agentes |
+| Operação complementar | `[A CONFIRMAR]` | CRM, FAQ Care e registro de agentes: onde vivem depois da saída do Notion |
 | Guardrail de artes | Drive empresa | SOP do agente de IA e ARTES PORTFOLIO |
 | Pulso da operação | Canvas Central | Decisões, pendências e execuções em andamento (não é SoT) |
 | Sessão | Modelo em uso | Raciocínio da tarefa atual |
@@ -68,8 +68,8 @@ Kalainne Website Ops já não tem pasta no disco; o Registro Operacional o regis
 - O PR #29 de [kalainne-professional-sites](https://github.com/kaairofelipedev/kalainne-professional-sites) foi mesclado.
 - [site-kalainne](https://github.com/kaairofelipedev/site-kalainne) está congelado como legado.
 - O app de salão principal é [kalainne-salao-inteligente-app](https://github.com/kaairofelipedev/kalainne-salao-inteligente-app).
-- Precedência: Git para marca e produto; Notion para o PMO.
-- Vendas depois da Nuvemshop usam outro checkout. Qual: `[A CONFIRMAR]`.
+- Precedência: Git para marca e produto; hub para o PMO e o estado.
+- Loja e portal B2B: `[A CONFIRMAR]`. A Nuvemshop saiu do plano do site em 29/10/2026.
 
 ### Repositórios e o papel de cada um
 
@@ -91,11 +91,13 @@ O inventário completo dos 49 está no relatório da auditoria. Este mapa não d
 
 ### Conectores do Grok Bot em 30/11/2026
 
-Em uso no Grok Bot: Notion, Google Drive, Docs, Sheets, Slides e Calendar, Slack, GitHub, Vercel, Supabase, Figma, Linear, Runway, Google Flow e X.
+Em uso no Grok Bot (inventário histórico): Notion (descontinuado), Google Drive, Docs, Sheets, Slides e Calendar, Slack, GitHub, Vercel, Supabase, Figma, Linear, Runway, Google Flow e X.
 
 O inventário de 06/10/2026 registrava Canva, Vercel, Supabase e o plugin de GitHub como `needsAuth`. Esse fato ficou histórico. Canva IA continua proibida; Canva só entra para texto e layout manual, sem gasto de crédito sem OK.
 
-### Notion
+### Notion (histórico, descontinuado)
+
+Links mantidos só como rastro do que foi lido em 2026; não são fonte.
 
 - [PMO Executivo](https://app.notion.com/p/3468ee79657981908fd1e0f7cb759bc3)
 - [Hub Estratégico 2026](https://app.notion.com/p/3398ee796579800b8d2ff8733d60cd58)
@@ -166,7 +168,7 @@ Neste checkout, o agente lê `archify/SKILL.md` e [`AGENTS.md`](AGENTS.md) junto
 
 | Situação | Tipo |
 |---|---|
-| Agentes, apps, Notion, Drive, Cursor e gates de aprovação | `architecture` |
+| Agentes, apps, Drive, Cursor e gates de aprovação | `architecture` |
 | Pedido, triagem, prova, execução, rascunho e registro | `workflow` |
 | Chamada entre IDE, CLI, modelo e conector | `sequence` |
 | Origem de um fato, quem transforma e quem consome | `dataflow` |
@@ -179,8 +181,8 @@ Antes de desenhar deploy, região ou dono de infraestrutura, os fatos precisam e
 - O Kalainne Central tria e encaminha. O agente dono, entre os 8 já renomeados com persona v3.1, executa um job.
 - Saída que toca marca passa pela Guardiã da Marca. Fluxo: autor, Guardiã, Kairo, só então publicar.
 - Publicar, gastar, mesclar, fazer deploy, mudar DNS ou enviar mensagem externa continua com aprovação humana. A saída padrão é rascunho com o selo EXEMPLO, ou handoff.
-- Hermes (n8n + WhatsApp) permanece em modo spec, sem aresta operacional. A spec está na [página Hermes](https://app.notion.com/p/3f28ee79657981de9be4e792ed793a98), atualizada em 07/10/2026.
-- O HTML verificado volta ao Notion como link do artefato. Git tem precedência para marca e produto; Notion tem precedência para o PMO.
+- Hermes (n8n + WhatsApp) permanece em modo spec, sem aresta operacional. A spec histórica está na [página Hermes](https://app.notion.com/p/3f28ee79657981de9be4e792ed793a98), atualizada em 07/10/2026.
+- O link do HTML verificado vai no handoff ou no RADAR do hub. Git tem precedência para marca e produto; o hub é o painel de estado e do PMO (RADAR_ATUAL e DECISOES_ABERTAS).
 
 ## Manter o fork alinhado ao upstream
 
@@ -210,7 +212,7 @@ Cada fatia abaixo cabe neste repositório e usa o CLI que já existe.
 3. **Drift Lovable e site.** Dois mapas de arquitetura, um por superfície, e um delta entre eles, quando essa frente for retomada. O alerta é a diferença autoral, não um crawler novo.
 4. **Piso de modelo ordinário.** Rodar os cinco casos de `benchmarks/ordinary-model-floor` com o mesmo prompt, o mesmo commit e tentativa 1 congelada, para cada modelo que for escrever IR na Kalainne. O harness não chama provedor; o runner externo guarda o transcript.
 5. **Locale `pt-BR` no viewer.** Traduzir só a interface fixa do viewer. Exige schema, cópia e testes do Archify. Os rótulos dos mapas da Kalainne já podem ficar em português sem essa fatia.
-6. **Registro do link.** Ops anexa o HTML, ou o link do artefato, na página do projeto no Notion. Este repositório não escreve no Notion sozinho.
+6. **Registro do link.** Ops anexa o link do artefato ao handoff ou ao RADAR do hub. Este repositório não escreve em nenhum registro sozinho.
 
 Ficam de fora até o Kairo confirmar a stack: importar fluxo n8n, conectar WhatsApp Business API, envio automático e qualquer dependência de Hermes em outros projetos.
 
@@ -222,7 +224,9 @@ node --test integrations/kalainne/test/*.test.mjs
 
 A suíte exige os três JSON em `showcase`, confere que o HTML commitado é o `deliver` atual, e cobre install, bootstrap e doctor. O workflow `Kalainne maps` roda a mesma suíte quando esta pasta, `archify/**`, o skill commitado ou a regra Cursor mudam.
 
-## Evidência usada
+## Evidência usada (histórico)
+
+O Notion foi descontinuado; os links abaixo registram só o que foi lido em 2026.
 
 - [Projeto Intellig Kalainne](https://app.notion.com/p/3208ee7965798065ab8afc50ab3f1396), lido em 19/10/2026 e de novo na atualização de 30/11/2026.
 - [Registro deste encaixe](https://app.notion.com/p/3fe8ee796579814381c8e482bf2120bf), criado em 19/10/2026 como página filha do Projeto Intellig; bloco de 30/11 anexado sem apagar o histórico.

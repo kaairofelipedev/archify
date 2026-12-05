@@ -15,11 +15,11 @@
         "id": "fontes",
         "label": "Fontes até o roteador",
         "focus": [
-          "notion",
+          "hub",
           "drive",
           "primary"
         ],
-        "note": "PMO sai do Notion. Marca e produto seguem o Git. Drive guarda SOP e artes. O Central só encaminha."
+        "note": "PMO e estado saem do hub. Marca e produto seguem o Git. Drive guarda SOP e artes. O Central só encaminha."
       },
       {
         "id": "prova",
@@ -63,10 +63,10 @@
   ],
   "nodes": [
     {
-      "id": "notion",
+      "id": "hub",
       "type": "database",
-      "label": "Notion",
-      "sublabel": "PMO, Hub, Registro",
+      "label": "Hub",
+      "sublabel": "RADAR e DECISOES_ABERTAS",
       "stage": 0,
       "row": 0,
       "tag": "fatos"
@@ -135,7 +135,7 @@
   "flows": [
     {
       "id": "fatos",
-      "from": "notion",
+      "from": "hub",
       "to": "primary",
       "label": "fatos",
       "classification": "plano e hubs",
@@ -196,7 +196,7 @@
       "dot": "cyan",
       "title": "Quatro memórias, quatro donos",
       "items": [
-        "Notion tem precedência no PMO, no Hub, no CRM e no Registro; Git tem precedência em marca e produto",
+        "O hub tem precedência no PMO e no estado; Git tem precedência em marca e produto",
         "Drive guarda SOP e o portfólio de artes; materiais dos Grok Bots só na pasta Grok Bots depois do OK",
         "O modelo guarda só o raciocínio da sessão",
         "Archify guarda a forma verificada do sistema"
@@ -217,7 +217,7 @@
       "items": [
         "Supermemory estava em erro em 06/10 e não é dependência",
         "Hermes não lê nem escreve neste caminho",
-        "Chat solto não substitui o PMO no Notion nem a marca no Git; o Canvas Central é pulso, não SoT"
+        "Chat solto não substitui o PMO no hub nem a marca no Git; o Canvas Central é pulso, não SoT"
       ]
     }
   ]

@@ -42,13 +42,13 @@ Se o checkout tiver `integrations/kalainne/AGENTS.md`, leia esse arquivo junto c
 
 ## Fontes
 
-- Marca e produto: Git tem precedência. O checkout de vendas depois da Nuvemshop está `[A CONFIRMAR]`.
-- PMO: Notion.
+- Marca e produto: Git tem precedência. Loja e portal B2B: `[A CONFIRMAR]` (a Nuvemshop saiu do plano do site em 29/10/2026).
+- PMO e estado: hub (`RADAR_ATUAL` e `DECISOES_ABERTAS`). O Notion está descontinuado.
 - Estratégia: Hub Estratégico 2026.
 - Artes: SOP e ARTES PORTFOLIO no Drive empresa.
 - Forma do sistema: o JSON e o HTML que este CLI aceitar.
 
-Git precede o Notion em marca e produto. O Notion precede no PMO. O mapa não substitui conversa, CRM nem planilha.
+Git precede em marca e produto. O hub precede no PMO e no estado. O mapa não substitui conversa, CRM nem planilha.
 
 ## Limites
 
