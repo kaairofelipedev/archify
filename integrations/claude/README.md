@@ -30,7 +30,7 @@ Material do Antigravity (agy) e de outras ferramentas externas entra só como re
 
 Cada mapa tem 2 a 3 visões (`views`) para ler por partes. Quando uma fonte mudar, editar o JSON, rodar `validate` e `deliver`, e conferir o diff do HTML.
 
-Pendências que dependem do PC ou do Kairo ficam marcadas `[A CONFIRMAR]` dentro dos mapas.
+Pendências que dependem do PC ou do Kairo ficam marcadas `[A CONFIRMAR]` dentro dos mapas. Confirmado pelo Kairo em 05/12/2026: Hermes entra; OpenClaw fica fora por enquanto; a loja e o portal B2B são hoje o Instagram e o WhatsApp.
 
 ## Modelos
 Arquivos para copiar e preencher em `modelos/` (handoff, pedido ao Kairo, PR em rascunho, linha do log, nota de memória, padrão de caminhos). Índice em `modelos/README.md`.

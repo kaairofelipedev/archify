@@ -8,7 +8,7 @@ Desenhe com Archify quando a tarefa falar de arquitetura, fluxo de trabalho, seq
 
 Mantenha um caminho principal, no máximo 12 nós primários, e o detalhe de apoio nas fichas. Fonte de verdade por tema:
 
-- Marca e produto: Git tem precedência. Loja e portal B2B: `[A CONFIRMAR]` (a Nuvemshop saiu do plano do site em 29/10/2026).
+- Marca e produto: Git tem precedência. Loja e portal B2B hoje: Instagram e WhatsApp (decisão do Kairo, 05/12/2026). A Nuvemshop saiu do plano do site em 29/10/2026.
 - PMO e estado: hub (`RADAR_ATUAL` e `DECISOES_ABERTAS`). O Notion está descontinuado.
 - Estratégia: Hub Estratégico 2026.
 - Artes: SOP no Drive empresa e ARTES PORTFOLIO.
@@ -40,7 +40,7 @@ node archify/bin/archify.mjs deliver <tipo> <arquivo.json> <saida.html> --qualit
 
 Pedido do Kairo entra no Kalainne Central. Em 30/11/2026 os 8 agentes já foram renomeados no app e receberam as personas v3.1: Kalainne Central, Guardiã da Marca, Operações, Studio Visual, Marketing, Vendas B2B, Atendimento e Engenharia. Os 13 agentes a arquivar ainda não foram arquivados. O Central escolhe um dono entre os 8 que ficam. Se a saída toca marca, a Guardiã da Marca emite parecer. O fluxo é autor, Guardiã, Kairo, só então publicar. Publicação, gasto, merge, deploy, DNS e mensagem externa esperam aprovação humana e saem como rascunho com o selo `[EXEMPLO — precisa OK Kairo] APROVAR` até lá.
 
-Decisões de 30/11/2026: o PR #29 de kalainne-professional-sites foi mesclado; site-kalainne está congelado como legado; o app de salão principal é kalainne-salao-inteligente-app; Git tem precedência para marca e produto e o hub é o painel de estado e do PMO; loja e portal B2B: `[A CONFIRMAR]`, porque a Nuvemshop saiu do plano do site em 29/10/2026.
+Decisões de 30/11/2026: o PR #29 de kalainne-professional-sites foi mesclado; site-kalainne está congelado como legado; o app de salão principal é kalainne-salao-inteligente-app; Git tem precedência para marca e produto e o hub é o painel de estado e do PMO; loja e portal B2B hoje são o Instagram e o WhatsApp (decisão do Kairo, 05/12/2026), porque a Nuvemshop saiu do plano do site em 29/10/2026.
 
 Ofertas: só bonificação, sem desconto. Exceção no B2B só com OK escrito do Kairo, caso a caso.
 

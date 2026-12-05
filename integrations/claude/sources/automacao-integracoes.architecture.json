@@ -20,10 +20,9 @@
         "label": "Agentes",
         "focus": [
           "hermes",
-          "openclaw",
           "n8n"
         ],
-        "note": "Hermes e OpenClaw operam sobre o n8n e o comercial; estado de cada um a confirmar."
+        "note": "Hermes confirmado pelo Kairo em 05/12/2026. OpenClaw está fora por enquanto."
       },
       {
         "id": "limite",
@@ -134,22 +133,7 @@
         300,
         40
       ],
-      "tag": "[A CONFIRMAR]",
-      "size": [
-        190,
-        72
-      ]
-    },
-    {
-      "id": "openclaw",
-      "type": "backend",
-      "label": "OpenClaw",
-      "sublabel": "inteligência comercial",
-      "pos": [
-        300,
-        360
-      ],
-      "tag": "[A CONFIRMAR]",
+      "tag": "confirmado",
       "size": [
         190,
         72
@@ -230,15 +214,6 @@
       "variant": "dashed",
       "fromSide": "bottom",
       "toSide": "top"
-    },
-    {
-      "id": "a7",
-      "from": "openclaw",
-      "to": "n8n",
-      "label": "insumos",
-      "variant": "dashed",
-      "fromSide": "top",
-      "toSide": "bottom"
     }
   ],
   "cards": [
@@ -248,7 +223,8 @@
       "items": [
         "Conferir uso concorrente do n8n antes de mexer",
         "Task Scheduler: wrapper .bat, sem aspas aninhadas",
-        "Processo longo no Windows: Win32_Process Create, não Start-Process"
+        "Processo longo no Windows: Win32_Process Create, não Start-Process",
+        "OpenClaw fica fora por enquanto (decisão do Kairo, 05/12/2026)"
       ]
     },
     {

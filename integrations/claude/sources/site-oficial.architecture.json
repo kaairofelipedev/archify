@@ -31,7 +31,7 @@
           "loja",
           "erp"
         ],
-        "note": "Loja e portal B2B ainda a confirmar; as vendas reais rodam no ERP."
+        "note": "Hoje a loja e o portal B2B são o Instagram e o WhatsApp; as vendas reais rodam no ERP."
       }
     ],
     "output": "integrations/claude/artifacts/site-oficial.architecture.html",
@@ -158,11 +158,12 @@
       "id": "loja",
       "type": "external",
       "label": "Loja e portal B2B",
-      "sublabel": "[A CONFIRMAR]",
+      "sublabel": "hoje: Instagram e WhatsApp",
       "pos": [
         820,
         40
       ],
+      "tag": "decisão 05/12",
       "size": [
         190,
         72
@@ -276,10 +277,10 @@
     },
     {
       "dot": "amber",
-      "title": "A confirmar",
+      "title": "Estado hoje",
       "items": [
-        "Loja e portal B2B",
-        "Qual site é canônico: decisão do Kairo"
+        "Loja e portal B2B: Instagram e WhatsApp; loja própria e portal ficam para depois",
+        "Site canônico: o oficial novo; o antigo é só histórico"
       ]
     }
   ]

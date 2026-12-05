@@ -42,7 +42,7 @@ Se o checkout tiver `integrations/kalainne/AGENTS.md`, leia esse arquivo junto c
 
 ## Fontes
 
-- Marca e produto: Git tem precedência. Loja e portal B2B: `[A CONFIRMAR]` (a Nuvemshop saiu do plano do site em 29/10/2026).
+- Marca e produto: Git tem precedência. Loja e portal B2B hoje: Instagram e WhatsApp (decisão do Kairo, 05/12/2026). A Nuvemshop saiu do plano do site em 29/10/2026.
 - PMO e estado: hub (`RADAR_ATUAL` e `DECISOES_ABERTAS`). O Notion está descontinuado.
 - Estratégia: Hub Estratégico 2026.
 - Artes: SOP e ARTES PORTFOLIO no Drive empresa.

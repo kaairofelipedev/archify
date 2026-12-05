@@ -51,7 +51,7 @@ test('boundary and delivery maps keep their gates', () => {
 
 test('site map leaves the shop open and bans deploy from copies', () => {
   const site = read('integrations/claude/sources/site-oficial.architecture.json');
-  assert.equal(site.includes('[A CONFIRMAR]'), true);
+  assert.equal(site.includes('Instagram e WhatsApp'), true);
   assert.equal(site.includes('nunca origem'), true);
 });
 

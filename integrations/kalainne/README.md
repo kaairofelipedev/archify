@@ -69,7 +69,7 @@ Kalainne Website Ops já não tem pasta no disco; o Registro Operacional o regis
 - [site-kalainne](https://github.com/kaairofelipedev/site-kalainne) está congelado como legado.
 - O app de salão principal é [kalainne-salao-inteligente-app](https://github.com/kaairofelipedev/kalainne-salao-inteligente-app).
 - Precedência: Git para marca e produto; hub para o PMO e o estado.
-- Loja e portal B2B: `[A CONFIRMAR]`. A Nuvemshop saiu do plano do site em 29/10/2026.
+- Loja e portal B2B hoje: Instagram e WhatsApp (decisão do Kairo, 05/12/2026). A Nuvemshop saiu do plano do site em 29/10/2026.
 
 ### Repositórios e o papel de cada um
 
