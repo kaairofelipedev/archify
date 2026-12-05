@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Armazenamento e backup do Claude",
+    "output": "integrations/claude/artifacts/armazenamento.dataflow.html",
+    "quality_profile": "showcase",
+    "animation": "trace",
+    "views": [
+      {
+        "id": "vivo",
+        "label": "Trabalho vivo",
+        "focus": [
+          "dproj",
+          "github",
+          "gate"
+        ],
+        "note": "D:\\Projects é o canônico. O GitHub guarda o código. Nada nasce no Drive."
+      },
+      {
+        "id": "backup",
+        "label": "Backup e arquivo",
+        "focus": [
+          "gate",
+          "bkclaude",
+          "bkd",
+          "hash"
+        ],
+        "note": "Backup novo do Claude vai para Backups Unificados; o resto, para Backups - D. Nada é apagado."
+      },
+      {
+        "id": "leitura",
+        "label": "O que o Claude lê",
+        "focus": [
+          "dproj",
+          "espelho",
+          "bkclaude"
+        ],
+        "note": "Fonte é D:. O espelho é secundário e só leitura. Pastas de backup nunca são fonte."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "Origem"
+    },
+    {
+      "label": "Gate"
+    },
+    {
+      "label": "Destino"
+    },
+    {
+      "label": "Prova"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "dproj",
+      "type": "database",
+      "label": "D:\\Projects",
+      "sublabel": "canônico do Claude",
+      "stage": 0,
+      "row": 0,
+      "tag": "fonte"
+    },
+    {
+      "id": "github",
+      "type": "cloud",
+      "label": "GitHub",
+      "sublabel": "kaairofelipedev, privado",
+      "stage": 0,
+      "row": 1
+    },
+    {
+      "id": "extpastas",
+      "type": "external",
+      "label": "Pastas de ferramentas",
+      "sublabel": "Codex, Cursor, Kimi, Antigravity",
+      "stage": 0,
+      "row": 2,
+      "tag": "só leitura"
+    },
+    {
+      "id": "gate",
+      "type": "security",
+      "label": "Gate de higiene",
+      "sublabel": "sem .env, chaves, .git, secrets",
+      "stage": 1,
+      "row": 0,
+      "tag": "bloqueia"
+    },
+    {
+      "id": "espelho",
+      "type": "cloud",
+      "label": "Espelho NOVO",
+      "sublabel": "Projects Claude - NOVO",
+      "stage": 2,
+      "row": 0,
+      "tag": "só leitura"
+    },
+    {
+      "id": "bkclaude",
+      "type": "cloud",
+      "label": "Backups Unificados",
+      "sublabel": "destino dos backups do Claude",
+      "stage": 2,
+      "row": 1,
+      "tag": "nunca fonte"
+    },
+    {
+      "id": "bkd",
+      "type": "cloud",
+      "label": "Backups - D",
+      "sublabel": "outros projetos e desktop",
+      "stage": 2,
+      "row": 2,
+      "tag": "nunca fonte"
+    },
+    {
+      "id": "hash",
+      "type": "security",
+      "label": "SHA-256 e CSV",
+      "sublabel": "conferência reversível",
+      "stage": 3,
+      "row": 1,
+      "tag": "prova"
+    }
+  ],
+  "flows": [
+    {
+      "id": "copia",
+      "from": "dproj",
+      "to": "gate",
+      "label": "cópia",
+      "classification": "só copia",
+      "variant": "emphasis"
+    },
+    {
+      "id": "git",
+      "from": "dproj",
+      "to": "github",
+      "label": "commit e PR",
+      "classification": "código",
+      "variant": "default"
+    },
+    {
+      "id": "para-espelho",
+      "from": "gate",
+      "to": "espelho",
+      "label": "espelho",
+      "classification": "acervo",
+      "variant": "default"
+    },
+    {
+      "id": "para-claude",
+      "from": "gate",
+      "to": "bkclaude",
+      "label": "backup Claude",
+      "classification": "Regra 23",
+      "variant": "default"
+    },
+    {
+      "id": "para-d",
+      "from": "extpastas",
+      "to": "bkd",
+      "label": "clones e cópias",
+      "classification": "outros projetos",
+      "variant": "dashed"
+    },
+    {
+      "id": "prova-claude",
+      "from": "bkclaude",
+      "to": "hash",
+      "label": "confere",
+      "classification": "hash",
+      "variant": "security"
+    },
+    {
+      "id": "prova-d",
+      "from": "bkd",
+      "to": "hash",
+      "label": "confere",
+      "classification": "hash",
+      "variant": "security"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Regras que mandam",
+      "items": [
+        "17: backup e arquivo nunca dentro de D:\\Projects",
+        "22: pasta de backup nunca é fonte",
+        "23: Claude em Backups Unificados; outros projetos em Backups - D",
+        "Nada é apagado: cópia, SHA-256 e CSV reversível"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Depende do PC ou do Kairo",
+      "items": [
+        "Drive e D: só existem no PC",
+        "Virada de fonte canônica e remoção de duplicatas locais: decisão do Kairo (D-BB-090)",
+        "Backups rclone em andamento: não mexer"
+      ]
+    }
+  ]
+}

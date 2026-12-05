@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "id": "claude",
+  "role": "claude-structure-maps",
+  "quality_profile": "showcase",
+  "maps": [
+    {
+      "type": "architecture",
+      "source": "integrations/claude/sources/fontes-e-repos.architecture.json",
+      "artifact": "integrations/claude/artifacts/fontes-e-repos.architecture.html"
+    },
+    {
+      "type": "dataflow",
+      "source": "integrations/claude/sources/armazenamento.dataflow.json",
+      "artifact": "integrations/claude/artifacts/armazenamento.dataflow.html"
+    }
+  ]
+}
